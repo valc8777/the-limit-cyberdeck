@@ -1,0 +1,22 @@
+partdown 2
+part "Holder: sonoff_zbdongle_p" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 87 x 25.5 x 13.5 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(93.4, 31.9, corner: 2) }
+  body = extrude(base_plan, 9.75)
+  sketch pocket_plan on xy(9.75) {
+    inside = rect(87.4, 25.9)
+    cable_ends = rect(97.4, 21.5)
+    outline = inside + cable_ends
+  }
+  pocket = cut(pocket_plan, depth: 6.75)
+  // Groove for a 20 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(21, 35.9) }
+  groove = cut(groove_plan, depth: 1.5)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-40.1, 0], [40.1, 0]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

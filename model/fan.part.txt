@@ -1,0 +1,35 @@
+partdown 2
+part "Fan, 40 x 40 x 10 mm" {
+  made by "bought"
+  // Noctua NF-A4x10 5V: 40 x 40 x 10 mm from the maker, 12 with its rubber pads (assumed the same pads as the 20 mm one). Drawn simply; z 0 is the wall.
+  sketch frame_plan on xy(1) {
+    body = rect(40, 40, corner: 3)
+    bore = circle(d: 37.5)
+    outline = body - bore
+  }
+  body = extrude(frame_plan, 10)
+  sketch hub_plan on xy(3) {
+    hub = circle(d: 17)
+    a = rect(37.9, 2.4)
+    b = rect(2.4, 37.9)
+    outline = hub + a + b
+  }
+  hub = extrude(hub_plan, 7)
+  sketch pads_plan on xy {
+    p0 = rect(6, 6, center: [16.5, 16.5])
+    p1 = rect(6, 6, center: [-16.5, 16.5])
+    p2 = rect(6, 6, center: [16.5, -16.5])
+    p3 = rect(6, 6, center: [-16.5, -16.5])
+  }
+  pads = extrude(pads_plan, 12)
+  color body.sides "#8B6F47"
+  color body.start "#8B6F47"
+  color body.end "#8B6F47"
+  color hub.sides "#5b3a29"
+  color hub.start "#5b3a29"
+  color hub.end "#5b3a29"
+  color pads.sides "#5b3a29"
+  color pads.start "#5b3a29"
+  color pads.end "#5b3a29"
+  frame origin_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

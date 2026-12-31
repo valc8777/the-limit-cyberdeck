@@ -1,0 +1,17 @@
+partdown 2
+part "Ribbon cable guide" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  sketch plan on xy { outline = rect(45, 24, corner: 2) }
+  body = extrude(plan, 8)
+  // Channel on the wall side, flared at both ends so the ribbon never bends over a sharp edge.
+  sketch channel_plan on yz {
+    outline = polygon([[-13, 9], [-13, 1.8], [-12, 1.8], [-9, 4.8], [9, 4.8], [12, 1.8], [13, 1.8], [13, 9]])
+  }
+  channel = cut(channel_plan, depth: 25, both: true)
+  frame wall_side = place(origin: [0, 0, 8], z: [0, 0, 1], x: [1, 0, 0])
+  inserts = hole(wall_side, at: [[-17.5, 0], [17.5, 0]], d: 4.0, depth: 6.5)
+  frame seat = place(origin: [0, 0, 8], z: [0, 0, 1], x: [1, 0, 0])
+}

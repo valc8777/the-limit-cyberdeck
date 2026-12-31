@@ -1,0 +1,28 @@
+partdown 2
+part "Cable cover, left" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  sketch plan on xy(12) {
+    whole = rect(95.8, 148.5, center: [-113.1, 51.75])
+    o0 = rect(54.4, 54.4, center: [-65, 40])
+    o1 = rect(14, 59.4, center: [-65, 40])
+    o2 = rect(38.4, 38.4, center: [-130, 40])
+    o3 = rect(43.4, 14, center: [-130, 40])
+    o4 = rect(53, 15.2, center: [-120, 123.4])
+    outline = whole - o0 - o1 - o2 - o3 - o4
+  }
+  body = extrude(plan, 2.5)
+  // Posts down to the frame. The one without a screw only rests on it.
+  sketch posts_plan on xy(0) {
+    b0 = circle(d: 8, center: [-156.5, -14])
+    b1 = circle(d: 8, center: [-156.5, 72])
+    b2 = circle(d: 8, center: [-80, -17.5])
+    b3 = circle(d: 8, center: [-80, 82])
+  }
+  posts = extrude(posts_plan, 12)
+  frame face = place(origin: [0, 0, 14.5], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(face, at: [[-156.5, -14], [-156.5, 72], [-80, -17.5], [-80, 82]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,95 @@
+partdown 2
+part "Backpack deck back plate" {
+  material "PETG"
+  made by print(walls: 6, infill: 40)
+
+  // Removable: ten M4 screws go in through the shell's side walls into heat-set inserts in the tabs below, so nothing sticks out on the side against the wearer and the screws carry the pack's weight in shear. rough: loads not calculated.
+  // Worn, not carried in a bag. Padding layer on that face, 8 mm, rough foam
+  sketch back_pad_plan on xy(-80) { outline = rect(330, 260) }
+  back_pad = extrude(back_pad_plan, 8)
+
+  // Magnet seats for the harness cover (cover.part): 4 shallow pockets near the back pad's corners, so the cover's own magnets (facing cover.part) seat flush against it when the cover is deployed over the harness as a ground stand.
+  sketch cover_magnet_seats_plan on xy(-78.4) {
+    seat_a = circle(d: 10.1, center: [-155, 120])
+    seat_b = circle(d: 10.1, center: [155, 120])
+    seat_c = circle(d: 10.1, center: [-155, -120])
+    seat_d = circle(d: 10.1, center: [155, -120])
+    outline = seat_a + seat_b + seat_c + seat_d
+  }
+  cover_magnet_seats = cut(cover_magnet_seats_plan, depth: 1.6)
+  sketch tabs_plan on xy(-72) {
+    b0 = rect(35, 10, center: [-89.5, -121.5])
+    b1 = rect(35, 10, center: [-89.5, 121.5])
+    b2 = rect(35, 10, center: [89.5, -121.5])
+    b3 = rect(35, 10, center: [89.5, 121.5])
+    b4 = rect(30, 10, center: [0, -121.5])
+    b5 = rect(30, 10, center: [0, 121.5])
+    b6 = rect(10, 30, center: [-156.5, -100])
+    b7 = rect(10, 30, center: [-156.5, 100])
+    b8 = rect(10, 30, center: [156.5, -100])
+    b9 = rect(10, 30, center: [156.5, 100])
+  }
+  tabs = extrude(tabs_plan, 12)
+  tab_rounds = fillet(edges(tabs.sides, back_pad.end), 5)
+  sketch trim_plan on xy(-59) { outline = rect(340, 270) - rect(323, 253) }
+  trim = cut(trim_plan, depth: 13)
+  frame under_face = place(origin: [0, 0, -80], z: [0, 0, -1], x: [1, 0, 0])
+  // M3 x 25 countersunk screws from the outside, nuts on top of the tabs, so the layers can't peel apart
+  tab_bolts = hole(under_face, at: [[-78, 121.5], [-78, -121.5], [-90, 121.5], [-90, -121.5], [78, 121.5], [78, -121.5], [90, 121.5], [90, -121.5], [-10, 121.5], [-10, -121.5], [10, 121.5], [10, -121.5], [-156.5, 90], [-156.5, -90], [-156.5, 110], [-156.5, -110], [156.5, 90], [156.5, -90], [156.5, 110], [156.5, -110]], d: 3.4, countersink_d: 6.6)
+  // Two stiffening ribs, clear of the holders.
+  sketch rest_plan on xy(-72) {
+    r0 = rect(300, 6, center: [0, 95])
+    r1 = rect(220, 6, center: [40, -20])
+  }
+  rest = extrude(rest_plan, 3)
+  sketch insert_front_plan on xz(-117.5) {
+    h0 = circle(d: 5.6, center: [-100, -66])
+    h1 = circle(d: 5.6, center: [0, -66])
+    h2 = circle(d: 5.6, center: [100, -66])
+  }
+  insert_front = cut(insert_front_plan, depth: 9.5)
+  sketch insert_back_plan on xz(127) {
+    h0 = circle(d: 5.6, center: [-100, -66])
+    h1 = circle(d: 5.6, center: [0, -66])
+    h2 = circle(d: 5.6, center: [100, -66])
+  }
+  insert_back = cut(insert_back_plan, depth: 9.5)
+  sketch insert_left_plan on yz(-152.5) {
+    h0 = circle(d: 5.6, center: [-100, -66])
+    h1 = circle(d: 5.6, center: [100, -66])
+  }
+  insert_left = cut(insert_left_plan, depth: 9.5)
+  sketch insert_right_plan on yz(162) {
+    h0 = circle(d: 5.6, center: [-100, -66])
+    h1 = circle(d: 5.6, center: [100, -66])
+  }
+  insert_right = cut(insert_right_plan, depth: 9.5)
+  // Recesses on the outside for the four aluminum strap plates, and holes for their M4 heat-set inserts, put in from the inside.
+  sketch strap_seat_plan on xy(-78) {
+    s0 = rect(40.4, 60.4, center: [-118, -90], corner: 4)
+    s1 = rect(40.4, 60.4, center: [-118, 90], corner: 4)
+    s2 = rect(40.4, 60.4, center: [118, -90], corner: 4)
+    s3 = rect(40.4, 60.4, center: [118, 90], corner: 4)
+  }
+  strap_seats = cut(strap_seat_plan, depth: 2)
+  frame inner_face = place(origin: [0, 0, -72], z: [0, 0, 1], x: [1, 0, 0])
+  strap_inserts = hole(inner_face, at: [[-130, -112], [-106, -112], [-130, -68], [-106, -68], [-130, 68], [-106, 68], [-130, 112], [-106, 112], [106, -112], [130, -112], [106, -68], [130, -68], [106, 68], [130, 68], [106, 112], [130, 112]], d: 5.6)
+  // Two shallow channels for the straps that go round the whole case, so they lie flush under the back padding and can't slide sideways.
+  sketch strap_channels_plan on xy(-78.4) {
+    a = rect(26.5, 260, center: [-30, 0])
+    b = rect(26.5, 260, center: [30, 0])
+  }
+  strap_channels = cut(strap_channels_plan, depth: 1.6)
+  // Holes for M3 heat-set inserts, one under every holder screw.
+  holder_inserts = hole(inner_face, at: [[-152.7, 0], [-87.3, 0], [-57.6, 9.3], [-57.6, 70.7], [57.6, 9.3], [57.6, 70.7], [-69.1, -85.5], [139.1, -85.5], [-146.6, -53], [46.6, -53]], d: 4, depth: 6.5)
+  frame origin_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  color back_pad.sides "#8a8f98"
+  color back_pad.start "#8a8f98"
+  color back_pad.end "#8a8f98"
+  color tabs.sides "#8a8f98"
+  color tabs.start "#8a8f98"
+  color tabs.end "#8a8f98"
+  color rest.sides "#8a8f98"
+  color rest.start "#8a8f98"
+  color rest.end "#8a8f98"
+}

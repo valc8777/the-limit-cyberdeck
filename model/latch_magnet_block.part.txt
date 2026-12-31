@@ -1,0 +1,19 @@
+partdown 2
+part "Latch magnet block" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  sketch plan on xy { outline = rect(14, 36, center: [7, 0]) }
+  body = extrude(plan, 6)
+  sketch magnet_plan on xy(6) { outline = circle(d: 10.1, center: [7, 0]) }
+  magnet = cut(magnet_plan, depth: 1.6)
+  sketch bumper_plan on xy(6) {
+    a = circle(d: 8.5, center: [7, 12.5])
+    b = circle(d: 8.5, center: [7, -12.5])
+  }
+  bumpers = cut(bumper_plan, depth: 1.8)
+  frame wall_side = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  screws = hole(wall_side, at: [[-4.2, 2.2], [4.2, 2.2]], d: 2.1, depth: 9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

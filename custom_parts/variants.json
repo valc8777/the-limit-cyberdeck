@@ -1,0 +1,463 @@
+{
+ "large_radio_holder": {
+  "hackrf": {
+   "length": 124,
+   "width": 80,
+   "height": 18,
+   "outside": [
+    130.4,
+    86.4
+   ],
+   "strap": 20,
+   "size_from": "guess"
+  },
+  "usb_hub": {
+   "length": 138,
+   "width": 51,
+   "height": 22.5,
+   "outside": [
+    144.4,
+    57.4
+   ],
+   "strap": 20,
+   "size_from": "maker"
+  },
+  "alfa": {
+   "length": 85.3,
+   "width": 62,
+   "height": 24,
+   "outside": [
+    91.7,
+    68.4
+   ],
+   "strap": 20,
+   "size_from": "maker"
+  },
+  "rtl_sdr": {
+   "length": 98,
+   "width": 27,
+   "height": 13,
+   "outside": [
+    104.4,
+    33.4
+   ],
+   "strap": 20,
+   "size_from": "guess"
+  }
+ },
+ "small_main_frame_holder": {
+  "cynthion": {
+   "length": 72,
+   "width": 60,
+   "height": 15,
+   "outside": [
+    78.4,
+    66.4
+   ],
+   "strap": 20,
+   "size_from": "maker"
+  },
+  "sonoff_zbdongle_p": {
+   "length": 87,
+   "width": 25.5,
+   "height": 13.5,
+   "outside": [
+    93.4,
+    31.9
+   ],
+   "strap": 20,
+   "size_from": "listing"
+  },
+  "hdmi_capture": {
+   "length": 65,
+   "width": 30,
+   "height": 15,
+   "outside": [
+    71.4,
+    36.4
+   ],
+   "strap": 20,
+   "size_from": "listing"
+  },
+  "panda_pau0f": {
+   "length": 70,
+   "width": 25,
+   "height": 21,
+   "outside": [
+    76.4,
+    31.4
+   ],
+   "strap": 20,
+   "size_from": "guess"
+  },
+  "crazyradio": {
+   "length": 58,
+   "width": 16,
+   "height": 6.5,
+   "outside": [
+    64.4,
+    22.4
+   ],
+   "strap": 20,
+   "size_from": "maker"
+  },
+  "usbc_splitter": {
+   "length": 33,
+   "width": 28,
+   "height": 11.5,
+   "outside": [
+    39.4,
+    34.4
+   ],
+   "strap": 10,
+   "size_from": "guess"
+  },
+  "ft232h": {
+   "length": 38,
+   "width": 23,
+   "height": 4,
+   "outside": [
+    44.4,
+    29.4
+   ],
+   "strap": 10,
+   "size_from": "listing"
+  },
+  "espkey": {
+   "length": 20,
+   "width": 16,
+   "height": 10,
+   "outside": [
+    26.4,
+    22.4
+   ],
+   "strap": 6,
+   "size_from": "guess"
+  },
+  "ir_receiver": {
+   "length": 25.3,
+   "width": 17.7,
+   "height": 7.1,
+   "outside": [
+    31.7,
+    24.1
+   ],
+   "strap": 6,
+   "size_from": "listing"
+  }
+ },
+ "lower_frame_holder": {
+  "nanovna_h4": {
+   "length": 133,
+   "width": 75,
+   "height": 18,
+   "outside": [
+    139.4,
+    81.4
+   ],
+   "strap": 20,
+   "size_from": "listing"
+  },
+  "jtagulator": {
+   "length": 152.5,
+   "width": 57.7,
+   "height": 13.4,
+   "outside": [
+    158.9,
+    64.1
+   ],
+   "strap": 20,
+   "size_from": "maker"
+  },
+  "k18_rf_detector": {
+   "length": 117,
+   "width": 56,
+   "height": 20,
+   "outside": [
+    123.4,
+    62.4
+   ],
+   "strap": 20,
+   "size_from": "listing"
+  },
+  "lan_tap": {
+   "length": 55,
+   "width": 55,
+   "height": 14,
+   "outside": [
+    61.4,
+    61.4
+   ],
+   "strap": 20,
+   "size_from": "guess"
+  },
+  "pick_case": {
+   "length": 152,
+   "width": 57,
+   "height": 20,
+   "outside": [
+    158.4,
+    63.4
+   ],
+   "strap": 20,
+   "size_from": "listing"
+  },
+  "chipwhisperer_nano": {
+   "length": 85,
+   "width": 55,
+   "height": 20,
+   "outside": [
+    91.4,
+    61.4
+   ],
+   "strap": 20,
+   "size_from": "guess"
+  },
+  "uhf_reader": {
+   "length": 105,
+   "width": 70,
+   "height": 11,
+   "outside": [
+    111.4,
+    76.4
+   ],
+   "strap": 20,
+   "size_from": "guess"
+  },
+  "pomona_clip": {
+   "length": 44,
+   "width": 11,
+   "height": 10,
+   "outside": [
+    50.4,
+    17.4
+   ],
+   "strap": 10,
+   "size_from": "guess"
+  },
+  "logic_analyzer": {
+   "length": 54.7,
+   "width": 27.4,
+   "height": 14.1,
+   "outside": [
+    61.1,
+    33.8
+   ],
+   "strap": 20,
+   "size_from": "listing"
+  },
+  "usb_ethernet": {
+   "length": 34,
+   "width": 19,
+   "height": 19,
+   "outside": [
+    40.4,
+    25.4
+   ],
+   "strap": 10,
+   "size_from": "guess"
+  },
+  "purethermal_3": {
+   "length": 28.9,
+   "width": 25.8,
+   "height": 12,
+   "outside": [
+    35.3,
+    32.2
+   ],
+   "strap": 6,
+   "size_from": "guess"
+  },
+  "chameleon_ultra": {
+   "length": 40,
+   "width": 24,
+   "height": 8,
+   "outside": [
+    46.4,
+    30.4
+   ],
+   "strap": 10,
+   "size_from": "listing"
+  },
+  "pico_2_h": {
+   "length": 52.3,
+   "width": 21,
+   "height": 12,
+   "outside": [
+    58.7,
+    27.4
+   ],
+   "strap": 20,
+   "size_from": "guess"
+  },
+  "nrf52840_dongle_1": {
+   "length": 46,
+   "width": 18,
+   "height": 4,
+   "outside": [
+    52.4,
+    24.4
+   ],
+   "strap": 10,
+   "size_from": "listing"
+  },
+  "nrf52840_dongle_2": {
+   "length": 46,
+   "width": 18,
+   "height": 4,
+   "outside": [
+    52.4,
+    24.4
+   ],
+   "strap": 10,
+   "size_from": "listing"
+  },
+  "canable_2": {
+   "length": 45,
+   "width": 16,
+   "height": 4,
+   "outside": [
+    51.4,
+    22.4
+   ],
+   "strap": 10,
+   "size_from": "guess"
+  },
+  "lora_sx1262": {
+   "length": 21,
+   "width": 17.8,
+   "height": 6,
+   "outside": [
+    27.4,
+    24.2
+   ],
+   "strap": 6,
+   "size_from": "guess"
+  }
+ },
+ "back_plate_holder": {
+  "acr39u_reader": {
+   "length": 72.2,
+   "width": 69,
+   "height": 14.5,
+   "outside": [
+    78.6,
+    75.4
+   ],
+   "strap": 20,
+   "size_from": "maker"
+  },
+  "basys3": {
+   "length": 122,
+   "width": 71,
+   "height": 30,
+   "outside": [
+    128.4,
+    77.4
+   ],
+   "strap": 20,
+   "size_from": "guess"
+  },
+  "machina_pick_gun": {
+   "length": 215,
+   "width": 35,
+   "height": 35,
+   "outside": [
+    221.4,
+    41.4
+   ],
+   "strap": 20,
+   "size_from": "listing"
+  },
+  "ant500": {
+   "length": 200,
+   "width": 12,
+   "height": 12,
+   "outside": [
+    206.4,
+    18.4
+   ],
+   "strap": 20,
+   "size_from": "guess"
+  }
+ },
+ "keyboard_tier_holder": {
+  "trackpad": {
+   "length": 86,
+   "width": 75,
+   "height": 13,
+   "outside": [
+    92.4,
+    81.4
+   ],
+   "strap": 20,
+   "size_from": "maker"
+  },
+  "proxmark3_easy": {
+   "length": 86.6,
+   "width": 54,
+   "height": 15.8,
+   "outside": [
+    93.0,
+    60.4
+   ],
+   "strap": 20,
+   "size_from": "listing"
+  },
+  "usb_gps": {
+   "length": 30,
+   "width": 30,
+   "height": 8,
+   "outside": [
+    36.4,
+    36.4
+   ],
+   "strap": 10,
+   "size_from": "guess"
+  },
+  "tigard": {
+   "length": 46,
+   "width": 46,
+   "height": 12,
+   "outside": [
+    52.4,
+    52.4
+   ],
+   "strap": 10,
+   "size_from": "guess"
+  },
+  "switch_hub": {
+   "length": 85,
+   "width": 56,
+   "height": 9,
+   "outside": [
+    91.4,
+    62.4
+   ],
+   "strap": 20,
+   "size_from": "maker"
+  },
+  "mini_hub": {
+   "length": 31.6,
+   "width": 20.4,
+   "height": 4.8,
+   "outside": [
+    38.0,
+    26.8
+   ],
+   "strap": 10,
+   "size_from": "listing"
+  },
+  "power_splitter": {
+   "length": 32,
+   "width": 20,
+   "height": 17,
+   "outside": [
+    38.4,
+    26.4
+   ],
+   "strap": 10,
+   "size_from": "guess"
+  }
+ }
+}

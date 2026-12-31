@@ -1,0 +1,291 @@
+partdown 2
+part "USB cables" {
+  made by "bought"
+  // Routes made by custom_parts/wiring.py; change them there. rough: plug sizes are typical ones, and lengths of plugs vary
+  // U1 HackRF: USB-A to USB-C, USB 2.0
+  u1 = tube(along: [[-129.50, -6.90, 48.80], [-129.50, -20.34, 48.80], [-129.00, -43.64, 25.50], [-129.00, -75.00, 52.50], [-27.00, -75.00, 52.50], [-27.00, -80.30, 15.00], [-8.50, -80.30, 15.00]], d: 4.5, bend: 13.9)
+  color u1.walls "#2f7fd6"
+  color u1.start "#2f7fd6"
+  color u1.end "#2f7fd6"
+  sketch u1_a_plan on xy(45.3) { outline = rect(15, 34, center: [-129.5, 10.6]) }
+  u1_a = extrude(u1_a_plan, 7)
+  color u1_a.sides "#30343a"
+  color u1_a.start "#30343a"
+  color u1_a.end "#30343a"
+  sketch u1_b_plan on xy(10.5) { outline = rect(24, 14, center: [4, -80.3]) }
+  u1_b = extrude(u1_b_plan, 9)
+  color u1_b.sides "#30343a"
+  color u1_b.start "#30343a"
+  color u1_b.end "#30343a"
+  // U2 Hub to Pi: USB-A to USB-B
+  u2 = tube(along: [[-129.50, -6.90, 40.80], [-129.50, -27.00, 40.80], [-28.70, -27.00, 40.80], [-28.70, 111.00, 46.50], [-28.70, 111.00, 17.00], [-28.70, 94.70, 17.00]], d: 4.5, bend: 13.9)
+  color u2.walls "#2f7fd6"
+  color u2.start "#2f7fd6"
+  color u2.end "#2f7fd6"
+  sketch u2_a_plan on xy(37.3) { outline = rect(15, 34, center: [-129.5, 10.6]) }
+  u2_a = extrude(u2_a_plan, 7)
+  color u2_a.sides "#30343a"
+  color u2_a.start "#30343a"
+  color u2_a.end "#30343a"
+  sketch u2_b_plan on xy(11) { outline = rect(15, 26, center: [-28.7, 81.2]) }
+  u2_b = extrude(u2_b_plan, 12)
+  color u2_b.sides "#30343a"
+  color u2_b.start "#30343a"
+  color u2_b.end "#30343a"
+  // U3 Keyboard: USB-A to right-angle USB-C
+  u3 = tube(along: [[-111.50, -6.90, 48.80], [-111.50, -30.00, 48.80], [-151.00, -30.00, 48.80], [-151.00, -30.00, 72.00], [-151.00, -40.50, 72.00]], d: 4.0, bend: 10.1)
+  color u3.walls "#2f7fd6"
+  color u3.start "#2f7fd6"
+  color u3.end "#2f7fd6"
+  sketch u3_a_plan on xy(45.3) { outline = rect(15, 34, center: [-111.5, 10.6]) }
+  u3_a = extrude(u3_a_plan, 7)
+  color u3_a.sides "#30343a"
+  color u3_a.start "#30343a"
+  color u3_a.end "#30343a"
+  sketch u3_b_plan on xy(68.5) { outline = rect(10, 20, center: [-151, -51]) }
+  u3_b = extrude(u3_b_plan, 7)
+  color u3_b.sides "#30343a"
+  color u3_b.start "#30343a"
+  color u3_b.end "#30343a"
+  // U4 Trackpad: The trackpad's own lead (1.6 m), shortened or coiled
+  u4 = tube(along: [[-111.50, -6.90, 40.80], [-111.50, -18.00, 40.80], [-57.00, -18.00, 40.80], [-57.00, 120.00, 40.80], [94.30, 120.00, 40.80], [94.30, 80.40, 40.80], [156.00, 80.40, 84.50], [156.00, 30.00, 84.50], [143.50, 30.00, 84.50]], d: 3.5, bend: 10.9)
+  color u4.walls "#2f7fd6"
+  color u4.start "#2f7fd6"
+  color u4.end "#2f7fd6"
+  sketch u4_a_plan on xy(37.3) { outline = rect(15, 34, center: [-111.5, 10.6]) }
+  u4_a = extrude(u4_a_plan, 7)
+  color u4_a.sides "#30343a"
+  color u4_a.start "#30343a"
+  color u4_a.end "#30343a"
+  sketch u4_b_plan on xy(82) { outline = rect(12, 6, center: [137, 30]) }
+  u4_b = extrude(u4_b_plan, 5)
+  color u4_b.sides "#30343a"
+  color u4_b.start "#30343a"
+  color u4_b.end "#30343a"
+  // U5 Alfa Wi-Fi: USB-A extension, right-angle at the hub
+  u5 = tube(along: [[13.70, 36.10, 37.50], [30.00, 36.10, 37.50], [30.00, 60.00, 61.50], [-6.00, 60.00, 61.50], [-6.00, 6.00, 31.50], [-50.87, 6.00, 31.50], [-64.37, 6.00, 18.00], [-83.60, 6.00, 18.00], [-83.60, -7.65, 18.00]], d: 4.0, bend: 11.9)
+  color u5.walls "#2f7fd6"
+  color u5.start "#2f7fd6"
+  color u5.end "#2f7fd6"
+  sketch u5_a_plan on xy(34) { outline = rect(14, 9, center: [6.2, 36.1]) }
+  u5_a = extrude(u5_a_plan, 7)
+  color u5_a.sides "#30343a"
+  color u5_a.start "#30343a"
+  color u5_a.end "#30343a"
+  sketch u5_b_plan on xy(13) { outline = rect(20, 28, center: [-83.6, -22.15]) }
+  u5_b = extrude(u5_b_plan, 10)
+  color u5_b.sides "#30343a"
+  color u5_b.start "#30343a"
+  color u5_b.end "#30343a"
+  // U6 Sonoff: USB-A extension, right-angle at the hub
+  u6 = tube(along: [[13.70, 22.10, 37.50], [36.00, 22.10, 37.50], [36.00, -12.00, 37.50], [36.00, -12.00, 61.50], [6.00, -12.00, 61.50], [-21.00, -12.00, 34.50], [-21.00, -123.00, 34.50], [-118.85, -123.00, 34.50], [-140.60, -123.00, 12.75], [-140.60, -111.90, 12.75]], d: 4.0, bend: 10.1)
+  color u6.walls "#2f7fd6"
+  color u6.start "#2f7fd6"
+  color u6.end "#2f7fd6"
+  sketch u6_a_plan on xy(34) { outline = rect(14, 9, center: [6.2, 22.1]) }
+  u6_a = extrude(u6_a_plan, 7)
+  color u6_a.sides "#30343a"
+  color u6_a.start "#30343a"
+  color u6_a.end "#30343a"
+  sketch u6_b_plan on xy(7.75) { outline = rect(20, 28, center: [-140.6, -97.4]) }
+  u6_b = extrude(u6_b_plan, 10)
+  color u6_b.sides "#30343a"
+  color u6_b.start "#30343a"
+  color u6_b.end "#30343a"
+  // U7 GPS: USB-A to the GPS's plug, right-angle at the hub
+  u7 = tube(along: [[13.70, 8.10, 37.50], [27.00, 8.10, 37.50], [27.00, 8.10, 55.50], [27.00, -57.00, 55.50], [-130.00, -57.00, 55.50], [-130.00, -9.00, 55.50], [-130.00, -9.00, 82.00], [-130.00, 2.50, 82.00]], d: 3.5, bend: 7.6)
+  color u7.walls "#2f7fd6"
+  color u7.start "#2f7fd6"
+  color u7.end "#2f7fd6"
+  sketch u7_a_plan on xy(34) { outline = rect(14, 9, center: [6.2, 8.1]) }
+  u7_a = extrude(u7_a_plan, 7)
+  color u7_a.sides "#30343a"
+  color u7_a.start "#30343a"
+  color u7_a.end "#30343a"
+  sketch u7_b_plan on xy(78.5) { outline = rect(12, 22, center: [-130, 14]) }
+  u7_b = extrude(u7_b_plan, 7)
+  color u7_b.sides "#30343a"
+  color u7_b.start "#30343a"
+  color u7_b.end "#30343a"
+  // U8 LoRa: USB-A to USB-C, right-angle at the hub
+  u8 = tube(along: [[13.70, -5.90, 37.50], [27.00, -5.90, 37.50], [27.00, 30.00, 1.60], [27.00, 30.00, -10.50], [-66.00, 30.00, -10.50], [-66.00, 30.00, -40.50], [-159.00, 30.00, -40.50], [-159.00, -75.00, -44.00], [-151.40, -75.00, -44.00]], d: 3.5, bend: 6.5)
+  color u8.walls "#2f7fd6"
+  color u8.start "#2f7fd6"
+  color u8.end "#2f7fd6"
+  sketch u8_a_plan on xy(34) { outline = rect(14, 9, center: [6.2, -5.9]) }
+  u8_a = extrude(u8_a_plan, 7)
+  color u8_a.sides "#30343a"
+  color u8_a.start "#30343a"
+  color u8_a.end "#30343a"
+  sketch u8_b_plan on xy(-47) { outline = rect(22, 12, center: [-139.9, -75]) }
+  u8_b = extrude(u8_b_plan, 6)
+  color u8_b.sides "#30343a"
+  color u8_b.start "#30343a"
+  color u8_b.end "#30343a"
+  // U9 Proxmark3: USB-A to micro-USB, right-angle at both ends
+  u9 = tube(along: [[13.70, -19.90, 37.50], [54.00, -19.90, 37.50], [54.00, 96.00, 37.50], [18.00, 96.00, 37.50], [18.00, 79.30, 83.00], [8.50, 79.30, 83.00]], d: 3.5, bend: 9.2)
+  color u9.walls "#2f7fd6"
+  color u9.start "#2f7fd6"
+  color u9.end "#2f7fd6"
+  sketch u9_a_plan on xy(34) { outline = rect(14, 9, center: [6.2, -19.9]) }
+  u9_a = extrude(u9_a_plan, 7)
+  color u9_a.sides "#30343a"
+  color u9_a.start "#30343a"
+  color u9_a.end "#30343a"
+  sketch u9_b_plan on xy(79.5) { outline = rect(19, 10, center: [-1.5, 79.3]) }
+  u9_b = extrude(u9_b_plan, 7)
+  color u9_b.sides "#30343a"
+  color u9_b.start "#30343a"
+  color u9_b.end "#30343a"
+  // U10 RTL-SDR: USB-A extension, right-angle at the hub
+  u10 = tube(along: [[13.70, -33.90, 37.50], [84.00, -33.90, 37.50], [84.00, 120.00, 37.50], [128.60, 120.00, 12.50], [128.60, 103.90, 12.50]], d: 4.0, bend: 11.9)
+  color u10.walls "#2f7fd6"
+  color u10.start "#2f7fd6"
+  color u10.end "#2f7fd6"
+  sketch u10_a_plan on xy(34) { outline = rect(14, 9, center: [6.2, -33.9]) }
+  u10_a = extrude(u10_a_plan, 7)
+  color u10_a.sides "#30343a"
+  color u10_a.start "#30343a"
+  color u10_a.end "#30343a"
+  sketch u10_b_plan on xy(7.5) { outline = rect(17.6, 28, center: [128.6, 89.4]) }
+  u10_b = extrude(u10_b_plan, 10)
+  color u10_b.sides "#30343a"
+  color u10_b.start "#30343a"
+  color u10_b.end "#30343a"
+  // U11 Tool port: USB-A to panel USB-C socket, down-angle at the switched hub
+  u11 = tube(along: [[48.00, 69.00, 39.50], [48.00, 69.00, 28.50], [48.00, 21.00, 28.50], [48.00, -36.00, 49.00], [-123.00, -36.00, 49.00], [-123.00, -64.00, 49.00], [-135.50, -64.00, 49.00]], d: 4.0, bend: 10.1)
+  color u11.walls "#2f7fd6"
+  color u11.start "#2f7fd6"
+  color u11.end "#2f7fd6"
+  sketch u11_a_plan on xy(40) { outline = rect(16, 14, center: [48, 69]) }
+  u11_a = extrude(u11_a_plan, 22)
+  color u11_a.sides "#30343a"
+  color u11_a.start "#30343a"
+  color u11_a.end "#30343a"
+  sketch u11_b_plan on xy(43) { outline = rect(26, 12, center: [-149, -64]) }
+  u11_b = extrude(u11_b_plan, 12)
+  color u11_b.sides "#30343a"
+  color u11_b.start "#30343a"
+  color u11_b.end "#30343a"
+  // U12 Hub to switched hub: USB-A extension, right-angle at the hub
+  u12 = tube(along: [[13.70, -47.90, 37.50], [90.00, -47.90, 37.50], [90.00, 69.00, 37.50], [90.00, 69.00, 7.50], [32.50, 69.00, 7.50], [-18.00, 69.00, 58.00], [-18.00, 30.00, 58.00], [-2.00, 30.00, 58.00]], d: 4.5, bend: 13.9)
+  color u12.walls "#2f7fd6"
+  color u12.start "#2f7fd6"
+  color u12.end "#2f7fd6"
+  sketch u12_a_plan on xy(34) { outline = rect(14, 9, center: [6.2, -47.9]) }
+  u12_a = extrude(u12_a_plan, 7)
+  color u12_a.sides "#30343a"
+  color u12_a.start "#30343a"
+  color u12_a.end "#30343a"
+  sketch u12_b_plan on xy(54) { outline = rect(37, 16, center: [17, 30]) }
+  u12_b = extrude(u12_b_plan, 8)
+  color u12_b.sides "#30343a"
+  color u12_b.start "#30343a"
+  color u12_b.end "#30343a"
+  // U13 Switched hub to small hub: USB-A plug lead, down-angle, soldered to the small hub
+  u13 = tube(along: [[78.00, 69.00, 39.50], [78.00, 69.00, 19.50], [42.00, 69.00, 19.50], [42.00, -15.00, 19.50], [42.00, -15.00, 60.50], [25.50, 1.50, 60.50], [9.30, 1.50, 60.50]], d: 3.5, bend: 10.9)
+  color u13.walls "#2f7fd6"
+  color u13.start "#2f7fd6"
+  color u13.end "#2f7fd6"
+  sketch u13_a_plan on xy(40) { outline = rect(16, 14, center: [78, 69]) }
+  u13_a = extrude(u13_a_plan, 22)
+  color u13_a.sides "#30343a"
+  color u13_a.start "#30343a"
+  color u13_a.end "#30343a"
+  sketch u13_b_plan on xy(58.5) { outline = rect(3, 4, center: [7.3, 1.5]) }
+  u13_b = extrude(u13_b_plan, 4)
+  color u13_b.sides "#30343a"
+  color u13_b.start "#30343a"
+  color u13_b.end "#30343a"
+  // U14 HDMI capture: USB-A extension, down-angle at the hub, right-angle at the adapter
+  u14 = tube(along: [[108.00, 69.00, 39.50], [108.00, 69.00, 22.50], [108.00, 42.00, 22.50], [108.00, 42.00, 49.50], [108.00, 58.50, 49.50], [60.00, 58.50, 49.50], [60.00, 58.50, 32.00]], d: 4.0, bend: 7.1)
+  color u14.walls "#2f7fd6"
+  color u14.start "#2f7fd6"
+  color u14.end "#2f7fd6"
+  sketch u14_a_plan on xy(40) { outline = rect(16, 14, center: [108, 69]) }
+  u14_a = extrude(u14_a_plan, 22)
+  color u14_a.sides "#30343a"
+  color u14_a.start "#30343a"
+  color u14_a.end "#30343a"
+  sketch u14_b_plan on xy(8.5) { outline = rect(18, 14, center: [60, 58.5]) }
+  u14_b = extrude(u14_b_plan, 23)
+  color u14_b.sides "#30343a"
+  color u14_b.start "#30343a"
+  color u14_b.end "#30343a"
+  // U15 Panda Wi-Fi: USB-A extension, right-angle at both ends
+  u15 = tube(along: [[127.50, 50.50, 58.00], [127.50, 60.00, 58.00], [127.50, 60.00, 43.50], [113.90, 90.40, 43.50], [113.90, 90.40, 35.00]], d: 4.0, bend: 7.1)
+  color u15.walls "#2f7fd6"
+  color u15.start "#2f7fd6"
+  color u15.end "#2f7fd6"
+  sketch u15_a_plan on xy(54) { outline = rect(14, 24, center: [127.5, 38]) }
+  u15_a = extrude(u15_a_plan, 8)
+  color u15_a.sides "#30343a"
+  color u15_a.start "#30343a"
+  color u15_a.end "#30343a"
+  sketch u15_b_plan on xy(11.5) { outline = rect(14, 18, center: [113.9, 90.4]) }
+  u15_b = extrude(u15_b_plan, 23)
+  color u15_b.sides "#30343a"
+  color u15_b.start "#30343a"
+  color u15_b.end "#30343a"
+  // U16 nRF52840 no. 1: USB-A socket lead, soldered to the small hub
+  u16 = tube(along: [[-29.30, 13.00, 60.50], [-45.00, 13.00, 60.50], [-45.00, 36.00, 37.50], [-45.00, 99.00, 37.50], [-12.00, 99.00, 37.50], [-12.00, 99.00, -45.00], [-89.50, 99.00, -45.00], [-89.50, -47.00, -45.00]], d: 3.5, bend: 10.9)
+  color u16.walls "#2f7fd6"
+  color u16.start "#2f7fd6"
+  color u16.end "#2f7fd6"
+  sketch u16_a_plan on xy(58.5) { outline = rect(3, 4, center: [-27.3, 13]) }
+  u16_a = extrude(u16_a_plan, 4)
+  color u16_a.sides "#30343a"
+  color u16_a.start "#30343a"
+  color u16_a.end "#30343a"
+  sketch u16_b_plan on xy(-49) { outline = rect(16.8, 28, center: [-89.5, -61.5]) }
+  u16_b = extrude(u16_b_plan, 8)
+  color u16_b.sides "#30343a"
+  color u16_b.start "#30343a"
+  color u16_b.end "#30343a"
+  // U17 nRF52840 no. 2: USB-A socket lead, soldered to the small hub
+  u17 = tube(along: [[-29.30, 6.50, 60.50], [-42.00, 6.50, 60.50], [-42.00, 6.50, 37.50], [-12.00, 6.50, 37.50], [-12.00, 93.00, 37.50], [-12.00, 93.00, -10.50], [-107.60, 93.00, -10.50], [-142.10, 93.00, -45.00], [-142.10, 15.60, -45.00]], d: 3.5, bend: 10.9)
+  color u17.walls "#2f7fd6"
+  color u17.start "#2f7fd6"
+  color u17.end "#2f7fd6"
+  sketch u17_a_plan on xy(58.5) { outline = rect(3, 4, center: [-27.3, 6.5]) }
+  u17_a = extrude(u17_a_plan, 4)
+  color u17_a.sides "#30343a"
+  color u17_a.start "#30343a"
+  color u17_a.end "#30343a"
+  sketch u17_b_plan on xy(-49) { outline = rect(16.8, 28, center: [-142.1, 1.1]) }
+  u17_b = extrude(u17_b_plan, 8)
+  color u17_b.sides "#30343a"
+  color u17_b.start "#30343a"
+  color u17_b.end "#30343a"
+  // U18 Tigard: USB-C right-angle plug lead, soldered to the small hub
+  u18 = tube(along: [[-29.30, 0.00, 60.50], [-48.00, 0.00, 60.50], [-94.00, 0.00, 83.00], [-94.00, 25.50, 83.00]], d: 3.5, bend: 10.9)
+  color u18.walls "#2f7fd6"
+  color u18.start "#2f7fd6"
+  color u18.end "#2f7fd6"
+  sketch u18_a_plan on xy(58.5) { outline = rect(3, 4, center: [-27.3, 0]) }
+  u18_a = extrude(u18_a_plan, 4)
+  color u18_a.sides "#30343a"
+  color u18_a.start "#30343a"
+  color u18_a.end "#30343a"
+  sketch u18_b_plan on xy(79.5) { outline = rect(12, 21, center: [-94, 36.5]) }
+  u18_b = extrude(u18_b_plan, 7)
+  color u18_b.sides "#30343a"
+  color u18_b.start "#30343a"
+  color u18_b.end "#30343a"
+  // U19 Second Ethernet: The adapter's own lead, or a USB-A socket lead, soldered to the small hub
+  u19 = tube(along: [[9.30, 11.50, 60.50], [19.76, 11.50, 60.50], [36.76, 11.50, 43.50], [96.00, 11.50, 43.50], [96.00, 75.00, 43.50], [96.00, 75.00, 15.50], [96.00, 66.00, 15.50]], d: 3.5, bend: 7.6)
+  color u19.walls "#2f7fd6"
+  color u19.start "#2f7fd6"
+  color u19.end "#2f7fd6"
+  sketch u19_a_plan on xy(58.5) { outline = rect(3, 4, center: [7.3, 11.5]) }
+  u19_a = extrude(u19_a_plan, 4)
+  color u19_a.sides "#30343a"
+  color u19_a.start "#30343a"
+  color u19_a.end "#30343a"
+  sketch u19_b_plan on xy(12.5) { outline = rect(6, 8, center: [96, 61.5]) }
+  u19_b = extrude(u19_b_plan, 6)
+  color u19_b.sides "#30343a"
+  color u19_b.start "#30343a"
+  color u19_b.end "#30343a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

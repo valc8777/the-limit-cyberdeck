@@ -1,0 +1,34 @@
+partdown 2
+part "Plain hinge, case half" {
+  made by "bought"
+  // Everbilt 29197, stainless, 2 x 1.5 in. rough: hole places are scaled from the shop's photo, and the 1.5 mm leaf is assumed
+  sketch leaf_plan on xz(-131.5) {
+    leaf = rect(50.8, 15.3, center: [0, 114.5])
+    n0 = rect(9.7, 4.5, center: [-20.3, 124])
+    n1 = rect(9.7, 4.5, center: [0, 124])
+    n2 = rect(9.7, 4.5, center: [20.3, 124])
+    a = circle(d: 5.2, center: [-18.4, 113.5])
+    b = circle(d: 5.2, center: [18.4, 113.5])
+    outline = leaf + n0 + n1 + n2 - a - b
+  }
+  leaf = extrude(leaf_plan, 1.5)
+  sketch k0_plan on yz(-25.15) { outline = circle(d: 6.4, center: [133.2, 126.2]) }
+  k0 = extrude(k0_plan, 9.7)
+  sketch k1_plan on yz(-4.85) { outline = circle(d: 6.4, center: [133.2, 126.2]) }
+  k1 = extrude(k1_plan, 9.7)
+  sketch k2_plan on yz(15.45) { outline = circle(d: 6.4, center: [133.2, 126.2]) }
+  k2 = extrude(k2_plan, 9.7)
+  color leaf.sides "#c2c7cf"
+  color leaf.start "#c2c7cf"
+  color leaf.end "#c2c7cf"
+  color k0.sides "#c2c7cf"
+  color k0.start "#c2c7cf"
+  color k0.end "#c2c7cf"
+  color k1.sides "#c2c7cf"
+  color k1.start "#c2c7cf"
+  color k1.end "#c2c7cf"
+  color k2.sides "#c2c7cf"
+  color k2.start "#c2c7cf"
+  color k2.end "#c2c7cf"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

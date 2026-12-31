@@ -1,0 +1,22 @@
+partdown 2
+part "Holder: pico_2_h" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 52.3 x 21 x 12 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(58.7, 27.4, corner: 2) }
+  body = extrude(base_plan, 9)
+  sketch pocket_plan on xy(9) {
+    inside = rect(52.7, 21.4)
+    cable_ends = rect(62.7, 12.84)
+    outline = inside + cable_ends
+  }
+  pocket = cut(pocket_plan, depth: 6)
+  // Groove for a 20 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(21, 31.4) }
+  groove = cut(groove_plan, depth: 1.5)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-22.75, 0], [22.75, 0]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

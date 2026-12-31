@@ -1,0 +1,61 @@
+partdown 2
+part "Two-screen bezel" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  sketch plan on xy { outline = rect(200, 248, corner: 3) }
+  body = extrude(plan, 16.6)
+  sketch ears_plan on xy(0) {
+    b0 = circle(d: 11, center: [-104, -108])
+    b1 = circle(d: 11, center: [-104, -40])
+    b2 = circle(d: 11, center: [-104, 28])
+    b3 = circle(d: 11, center: [-104, 82])
+    b4 = circle(d: 11, center: [-104, 108])
+    b5 = circle(d: 11, center: [104, -108])
+    b6 = circle(d: 11, center: [104, -40])
+    b7 = circle(d: 11, center: [104, 28])
+    b8 = circle(d: 11, center: [104, 82])
+    b9 = circle(d: 11, center: [104, 108])
+  }
+  ears = extrude(ears_plan, 16.6)
+  sketch bay_plan on xy(16.6) {
+    near = rect(189.7, 120.6, center: [0, 61.18], corner: 1)
+    far = rect(189.7, 120.6, center: [0, -61.18], corner: 1)
+  }
+  bays = cut(bay_plan, depth: 15.6)
+  // The lip covers 3 mm of the screens' black border, and 12 mm at the four pads that also take the blank panel's screws.
+  sketch view_plan on xy(1) {
+    near = rect(183.7, 114.6, center: [0, 61.18], corner: 4)
+    far = rect(183.7, 114.6, center: [0, -61.18], corner: 4)
+    q0 = rect(12, 12, center: [-88.86, -106.2])
+    q1 = rect(12, 12, center: [-88.86, -16.18])
+    q2 = rect(12, 12, center: [88.86, -106.2])
+    q3 = rect(12, 12, center: [88.86, -16.18])
+    p0 = rect(12, 12, center: [-88.86, 16.18])
+    p1 = rect(12, 12, center: [-88.86, 106.2])
+    p2 = rect(12, 12, center: [88.86, 16.18])
+    p3 = rect(12, 12, center: [88.86, 106.2])
+    outline = (near + far) - p0 - p1 - p2 - p3 - q0 - q1 - q2 - q3
+  }
+  views = cut(view_plan, depth: 1)
+  // Ribbon cables leave over the edge nearest the hinge. The far screen's runs behind the near screen.
+  sketch notch_plan on xy(16.6) {
+    edge_a = rect(26, 8, center: [-24.5, 123])
+    edge_b = rect(26, 8, center: [24.5, 123])
+    middle_a = rect(26, 8, center: [-24.5, 0])
+    middle_b = rect(26, 8, center: [24.5, 0])
+  }
+  notches = cut(notch_plan, depth: 6)
+  // Two shallow pockets where the hinges' steel plates reach over the frame's corners.
+  sketch plate_room_plan on xy(16.6) {
+    a = rect(7, 9.5, center: [-97.8, 120.2])
+    b = rect(7, 9.5, center: [97.8, 120.2])
+  }
+  plate_room = cut(plate_room_plan, depth: 2.9)
+  frame lid_side = place(origin: [0, 0, 16.6], z: [0, 0, 1], x: [1, 0, 0])
+  inserts = hole(lid_side, at: [[-104, -108], [-104, -40], [-104, 28], [-104, 82], [-104, 108], [104, -108], [104, -40], [104, 28], [104, 82], [104, 108]], d: 4.0, depth: 7.5)
+  frame lip_top = place(origin: [0, 0, 1], z: [0, 0, 1], x: [1, 0, 0])
+  blank_screws = hole(lip_top, at: [[-87.86, -106.2], [-87.86, -16.18], [87.86, -106.2], [87.86, -16.18], [-87.86, 16.18], [-87.86, 106.2], [87.86, 16.18], [87.86, 106.2]], d: 2.8)
+  frame seat = place(origin: [0, 0, 16.6], z: [0, 0, 1], x: [1, 0, 0])
+}

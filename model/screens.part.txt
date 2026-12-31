@@ -1,0 +1,67 @@
+partdown 2
+part "Two 7 inch screens" {
+  made by "bought"
+  // Raspberry Pi Touch Display 2, 7 inch, from the maker's own file: glass, metal back, ribbon and power sockets, and the four posts that reach the lid.
+  // The far screen is turned end for end, so its ribbon socket is on the other side.
+  sketch near_glass_plan on xy(104.4) { outline = rect(189.32, 120.24, center: [0, 60.18], corner: 8) }
+  near_glass = extrude(near_glass_plan, 1.5)
+  sketch near_back_plan on xy(105.9) { outline = rect(164.8, 97.9, center: [-3, 60.18]) }
+  near_back = extrude(near_back_plan, 4.32)
+  sketch near_ribbon_socket_plan on xy(110.2) { outline = rect(8.9, 21.4, center: [16.5, 60.18]) }
+  near_ribbon_socket = extrude(near_ribbon_socket_plan, 2.7)
+  sketch near_power_socket_plan on xy(110.2) { outline = rect(7.7, 5.2, center: [2.7, 81.18]) }
+  near_power_socket = extrude(near_power_socket_plan, 3.4)
+  sketch near_posts_plan on xy(110.2) {
+    p0 = circle(d: 5, center: [-20.1, 35.68])
+    p1 = circle(d: 5, center: [-20.1, 84.68])
+    p2 = circle(d: 5, center: [37.8, 35.68])
+    p3 = circle(d: 5, center: [37.8, 84.68])
+  }
+  near_posts = extrude(near_posts_plan, 9.2)
+  color near_glass.sides "#e6b800"
+  color near_glass.start "#e6b800"
+  color near_glass.end "#e6b800"
+  color near_back.sides "#b9bcc2"
+  color near_back.start "#b9bcc2"
+  color near_back.end "#b9bcc2"
+  color near_ribbon_socket.sides "#b9bcc2"
+  color near_ribbon_socket.start "#b9bcc2"
+  color near_ribbon_socket.end "#b9bcc2"
+  color near_power_socket.sides "#b9bcc2"
+  color near_power_socket.start "#b9bcc2"
+  color near_power_socket.end "#b9bcc2"
+  color near_posts.sides "#b9bcc2"
+  color near_posts.start "#b9bcc2"
+  color near_posts.end "#b9bcc2"
+  sketch far_glass_plan on xy(104.4) { outline = rect(189.32, 120.24, center: [0, -62.18], corner: 8) }
+  far_glass = extrude(far_glass_plan, 1.5)
+  sketch far_back_plan on xy(105.9) { outline = rect(164.8, 97.9, center: [3, -62.18]) }
+  far_back = extrude(far_back_plan, 4.32)
+  sketch far_ribbon_socket_plan on xy(110.2) { outline = rect(8.9, 21.4, center: [-16.5, -62.18]) }
+  far_ribbon_socket = extrude(far_ribbon_socket_plan, 2.7)
+  sketch far_power_socket_plan on xy(110.2) { outline = rect(7.7, 5.2, center: [-2.7, -83.18]) }
+  far_power_socket = extrude(far_power_socket_plan, 3.4)
+  sketch far_posts_plan on xy(110.2) {
+    p0 = circle(d: 5, center: [20.1, -86.68])
+    p1 = circle(d: 5, center: [20.1, -37.68])
+    p2 = circle(d: 5, center: [-37.8, -86.68])
+    p3 = circle(d: 5, center: [-37.8, -37.68])
+  }
+  far_posts = extrude(far_posts_plan, 9.2)
+  color far_glass.sides "#e6b800"
+  color far_glass.start "#e6b800"
+  color far_glass.end "#e6b800"
+  color far_back.sides "#b9bcc2"
+  color far_back.start "#b9bcc2"
+  color far_back.end "#b9bcc2"
+  color far_ribbon_socket.sides "#b9bcc2"
+  color far_ribbon_socket.start "#b9bcc2"
+  color far_ribbon_socket.end "#b9bcc2"
+  color far_power_socket.sides "#b9bcc2"
+  color far_power_socket.start "#b9bcc2"
+  color far_power_socket.end "#b9bcc2"
+  color far_posts.sides "#b9bcc2"
+  color far_posts.start "#b9bcc2"
+  color far_posts.end "#b9bcc2"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

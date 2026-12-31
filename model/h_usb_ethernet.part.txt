@@ -1,0 +1,22 @@
+partdown 2
+part "Holder: usb_ethernet" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 34 x 19 x 19 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(40.4, 25.4, corner: 2) }
+  body = extrude(base_plan, 12.5)
+  sketch pocket_plan on xy(12.5) {
+    inside = rect(34.4, 19.4)
+    cable_ends = rect(44.4, 14.5)
+    outline = inside + cable_ends
+  }
+  pocket = cut(pocket_plan, depth: 9.5)
+  // Groove for a 10 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(11, 29.4) }
+  groove = cut(groove_plan, depth: 1.5)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-13.6, 0], [13.6, 0]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

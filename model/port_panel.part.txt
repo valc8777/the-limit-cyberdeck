@@ -1,0 +1,24 @@
+partdown 2
+part "Port panel" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  sketch plan on xy { outline = rect(120, 40, corner: 3) }
+  body = extrude(plan, 3)
+  // rough: round 8.2 mm power jack, 12.2 mm push button, 9.6 x 3.8 USB-C, 15.4 x 6 HDMI, two 16.2 x 13.6 Ethernet, two 6.5 mm antenna sockets
+  sketch port_plan on xy(3) {
+    power = circle(d: 8.2, center: [-42, 0])
+    button = circle(d: 12.2, center: [-24, 0])
+    usb_c = rect(9.6, 3.8, center: [-4, 9], corner: 1.8)
+    hdmi = rect(15.4, 6, center: [-4, -8])
+    ethernet = rect(16.2, 13.6, center: [19, 8.2])
+    ethernet_2 = rect(16.2, 13.6, center: [19, -8.2])
+    sma_a = circle(d: 6.5, center: [44, -8])
+    sma_b = circle(d: 6.5, center: [44, 8])
+  }
+  ports = cut(port_plan)
+  frame outside = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(outside, at: [[-55, -15], [-55, 15], [55, -15], [55, 15]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

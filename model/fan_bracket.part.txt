@@ -1,0 +1,24 @@
+partdown 2
+part "Fan bracket" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  sketch plan on xy {
+    ring = rect(44.4, 44.4, corner: 2)
+    ears = rect(62.2, 14, corner: 3)
+    outline = ring + ears
+  }
+  body = extrude(plan, 14.2)
+  sketch pocket_plan on xy(12.2) { outline = rect(40.4, 40.4) }
+  pocket = cut(pocket_plan, depth: 12.2)
+  sketch bore_plan on xy(14.2) { outline = circle(d: 37) }
+  bore = cut(bore_plan)
+  // The lead leaves through a corner of the plate, into the case.
+  sketch wire_plan on xy(14.2) { outline = rect(7, 7, center: [-15.5, 15.5]) }
+  wire = cut(wire_plan, depth: 3)
+  frame wall_side = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  inserts = hole(wall_side, at: [[-27.1, 0], [27.1, 0]], d: 4.0, depth: 7.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 14.2], z: [0, 0, 1], x: [1, 0, 0])
+}

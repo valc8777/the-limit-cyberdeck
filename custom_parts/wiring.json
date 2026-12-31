@@ -1,0 +1,2112 @@
+{
+ "cables": [
+  {
+   "id": "P1",
+   "group": "power",
+   "start": "panel.power",
+   "end": "x1206.12v_in",
+   "dia": 4.5,
+   "bend": 14,
+   "tightest": 13.9,
+   "run": 154,
+   "length": 274,
+   "what": "2-core 18 AWG, 5.5 x 2.1 mm panel jack to 5.5 x 2.1 mm plug, 5 A fuse",
+   "note": "12 V in",
+   "touching": 0,
+   "points": [
+    [
+     -143.5,
+     -102.0,
+     40.0
+    ],
+    [
+     -81.0,
+     -102.0,
+     40.0
+    ],
+    [
+     -81.0,
+     -5.0,
+     34.5
+    ]
+   ]
+  },
+  {
+   "id": "P2",
+   "group": "power",
+   "start": "x1206.5v_a",
+   "end": "usb_hub.power",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 11.9,
+   "run": 146,
+   "length": 206,
+   "what": "2-core 22 AWG, XH2.54 to 5 V barrel plug, 3 A fuse",
+   "note": "Hub power",
+   "touching": 0,
+   "points": [
+    [
+     -63.5,
+     85.1,
+     44.5
+    ],
+    [
+     -63.5,
+     85.1,
+     58.5
+    ],
+    [
+     -4.7,
+     85.1,
+     58.5
+    ],
+    [
+     -4.7,
+     114.0,
+     58.5
+    ],
+    [
+     -4.7,
+     114.0,
+     17.0
+    ],
+    [
+     -4.7,
+     90.7,
+     17.0
+    ]
+   ]
+  },
+  {
+   "id": "P11",
+   "group": "power",
+   "start": "splice.5v",
+   "end": "switch_hub.power",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 10.1,
+   "run": 198,
+   "length": 258,
+   "what": "2-core 22 AWG, spliced into P2 after its fuse, to a right-angle USB-C power plug",
+   "note": "Switched hub power",
+   "touching": 0,
+   "points": [
+    [
+     9.3,
+     76.2,
+     29.5
+    ],
+    [
+     9.3,
+     76.2,
+     49.5
+    ],
+    [
+     25.14,
+     76.2,
+     49.5
+    ],
+    [
+     36.0,
+     65.34,
+     49.5
+    ],
+    [
+     36.0,
+     16.0,
+     25.5
+    ],
+    [
+     127.5,
+     16.0,
+     25.5
+    ],
+    [
+     127.5,
+     16.0,
+     40.5
+    ]
+   ]
+  },
+  {
+   "id": "P3",
+   "group": "power",
+   "start": "x1206.5v_b",
+   "end": "block.in",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 7.9,
+   "run": 47,
+   "length": 107,
+   "what": "2-core 22 AWG, XH2.54 to the 5 V splitter, 2 A fuse",
+   "note": "Screens and fans",
+   "touching": 0,
+   "points": [
+    [
+     -75.0,
+     85.1,
+     44.5
+    ],
+    [
+     -75.01,
+     85.18,
+     45.59
+    ],
+    [
+     -75.01,
+     85.26,
+     46.69
+    ],
+    [
+     -75.0,
+     85.1,
+     48.0
+    ],
+    [
+     -74.97,
+     84.76,
+     49.76
+    ],
+    [
+     -74.92,
+     84.18,
+     51.74
+    ],
+    [
+     -74.8,
+     83.0,
+     53.5
+    ],
+    [
+     -74.6,
+     80.97,
+     54.98
+    ],
+    [
+     -74.33,
+     78.35,
+     56.24
+    ],
+    [
+     -74.0,
+     75.5,
+     57.0
+    ],
+    [
+     -73.57,
+     72.43,
+     57.1
+    ],
+    [
+     -73.07,
+     69.13,
+     56.69
+    ],
+    [
+     -72.6,
+     66.0,
+     56.0
+    ],
+    [
+     -72.16,
+     63.15,
+     54.92
+    ],
+    [
+     -71.73,
+     60.46,
+     53.56
+    ],
+    [
+     -71.4,
+     58.0,
+     52.4
+    ],
+    [
+     -71.19,
+     55.8,
+     51.64
+    ],
+    [
+     -71.07,
+     53.81,
+     51.09
+    ],
+    [
+     -71.0,
+     52.0,
+     50.7
+    ],
+    [
+     -70.97,
+     50.39,
+     50.52
+    ],
+    [
+     -70.99,
+     48.94,
+     50.51
+    ],
+    [
+     -71,
+     47.5,
+     50.5
+    ]
+   ],
+   "curve": true
+  },
+  {
+   "id": "P4",
+   "group": "power",
+   "start": "block.a",
+   "end": "fan_1.wire",
+   "dia": 3.0,
+   "bend": 7,
+   "tightest": 6.9,
+   "run": 253,
+   "length": 373,
+   "what": "Fan lead with its 300 mm extension",
+   "note": "Fan 1, in the middle",
+   "touching": 0,
+   "points": [
+    [
+     -53.0,
+     47.5,
+     50.5
+    ],
+    [
+     -53.0,
+     57.0,
+     50.5
+    ],
+    [
+     -27.0,
+     57.0,
+     50.5
+    ],
+    [
+     -27.0,
+     3.5,
+     50.5
+    ],
+    [
+     146.3,
+     3.5,
+     50.0
+    ]
+   ]
+  },
+  {
+   "id": "P5",
+   "group": "power",
+   "start": "block.b",
+   "end": "fan_2.wire",
+   "dia": 3.0,
+   "bend": 7,
+   "tightest": 6.9,
+   "run": 262,
+   "length": 382,
+   "what": "Fan lead with its 300 mm extension",
+   "note": "Fan 2, by the hinge",
+   "touching": 0,
+   "points": [
+    [
+     -77.0,
+     47.5,
+     50.5
+    ],
+    [
+     -77.0,
+     57.0,
+     50.5
+    ],
+    [
+     -61.0,
+     57.0,
+     34.5
+    ],
+    [
+     -51.0,
+     57.0,
+     34.5
+    ],
+    [
+     -51.0,
+     85.5,
+     50.0
+    ],
+    [
+     146.3,
+     85.5,
+     50.0
+    ]
+   ]
+  },
+  {
+   "id": "P10",
+   "group": "power",
+   "start": "fan_1.y",
+   "end": "fan_3.wire",
+   "dia": 3.0,
+   "bend": 7,
+   "tightest": 6.9,
+   "run": 71,
+   "length": 131,
+   "what": "Second leg of a 2-way fan Y-lead, plugged in at fan 1",
+   "note": "Fan 3, toward the front",
+   "touching": 0,
+   "points": [
+    [
+     143.0,
+     2.0,
+     56.5
+    ],
+    [
+     143.0,
+     -23.5,
+     56.5
+    ],
+    [
+     129.0,
+     -23.5,
+     50.0
+    ],
+    [
+     129.0,
+     -45.5,
+     50.0
+    ],
+    [
+     146.3,
+     -45.5,
+     50.0
+    ]
+   ]
+  },
+  {
+   "id": "P8",
+   "group": "power",
+   "start": "block.c",
+   "end": "guide.near",
+   "dia": 2.6,
+   "bend": 8,
+   "tightest": 7.9,
+   "run": 175,
+   "length": 435,
+   "what": "Screen power lead, lengthened",
+   "note": "Near screen power",
+   "touching": 0,
+   "points": [
+    [
+     -59.0,
+     47.5,
+     50.5
+    ],
+    [
+     -59.0,
+     81.0,
+     50.5
+    ],
+    [
+     35.0,
+     81.0,
+     61.5
+    ],
+    [
+     35.0,
+     125.2,
+     61.5
+    ],
+    [
+     35.0,
+     125.2,
+     74.5
+    ]
+   ]
+  },
+  {
+   "id": "P9",
+   "group": "power",
+   "start": "block.d",
+   "end": "guide.far",
+   "dia": 2.6,
+   "bend": 8,
+   "tightest": 5.5,
+   "run": 143,
+   "length": 533,
+   "what": "Screen power lead, lengthened",
+   "note": "Far screen power",
+   "touching": 0,
+   "points": [
+    [
+     -65.0,
+     47.5,
+     50.5
+    ],
+    [
+     -65.0,
+     78.0,
+     50.5
+    ],
+    [
+     -65.0,
+     99.0,
+     67.5
+    ],
+    [
+     -20.0,
+     99.0,
+     67.5
+    ],
+    [
+     -14.0,
+     99.0,
+     61.5
+    ],
+    [
+     -14.0,
+     125.2,
+     61.5
+    ],
+    [
+     -14.0,
+     125.2,
+     74.5
+    ]
+   ]
+  },
+  {
+   "id": "P6",
+   "group": "power",
+   "start": "x1206.button",
+   "end": "panel.button",
+   "dia": 3.0,
+   "bend": 9,
+   "tightest": 8.9,
+   "run": 221,
+   "length": 341,
+   "what": "2-core 26 AWG, XH2.54 to push button",
+   "note": "Power button",
+   "touching": 0,
+   "points": [
+    [
+     -86.5,
+     85.1,
+     44.5
+    ],
+    [
+     -86.5,
+     85.1,
+     55.5
+    ],
+    [
+     -86.5,
+     -51.0,
+     55.5
+    ],
+    [
+     -117.0,
+     -51.0,
+     40.0
+    ],
+    [
+     -117.0,
+     -84.0,
+     40.0
+    ],
+    [
+     -139.5,
+     -84.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "id": "P7",
+   "group": "power",
+   "start": "pi.rtc",
+   "end": "rtc_battery",
+   "dia": 1.6,
+   "bend": 4,
+   "tightest": 7.6,
+   "run": 68,
+   "length": 108,
+   "what": "The battery's own lead, or a 2-pin JST-SH extension",
+   "note": "Clock battery",
+   "touching": 0,
+   "points": [
+    [
+     -153.7,
+     96.5,
+     43.5
+    ],
+    [
+     -153.61,
+     96.65,
+     46.46
+    ],
+    [
+     -152.24,
+     99.26,
+     46.66
+    ],
+    [
+     -150.49,
+     101.27,
+     47.95
+    ],
+    [
+     -148.42,
+     103.34,
+     47.54
+    ],
+    [
+     -146.44,
+     105.35,
+     48.4
+    ],
+    [
+     -144.02,
+     106.96,
+     47.86
+    ],
+    [
+     -141.15,
+     107.66,
+     47.64
+    ],
+    [
+     -138.47,
+     108.82,
+     47.15
+    ],
+    [
+     -135.66,
+     109.71,
+     46.84
+    ],
+    [
+     -132.91,
+     110.81,
+     46.79
+    ],
+    [
+     -130.39,
+     112.37,
+     46.78
+    ],
+    [
+     -127.81,
+     113.82,
+     46.6
+    ],
+    [
+     -125.25,
+     115.28,
+     46.31
+    ],
+    [
+     -122.82,
+     116.93,
+     45.92
+    ],
+    [
+     -120.12,
+     118.13,
+     45.63
+    ],
+    [
+     -117.35,
+     119.17,
+     45.61
+    ],
+    [
+     -114.47,
+     119.83,
+     45.84
+    ],
+    [
+     -111.71,
+     120.86,
+     46.16
+    ],
+    [
+     -109.04,
+     121.2,
+     47.39
+    ],
+    [
+     -106.72,
+     123.01,
+     47.71
+    ],
+    [
+     -103.96,
+     123.0,
+     48.76
+    ],
+    [
+     -102.56,
+     125.33,
+     49.92
+    ],
+    [
+     -99.6,
+     125.4,
+     50.0
+    ]
+   ],
+   "curve": true
+  },
+  {
+   "id": "T1",
+   "group": "power",
+   "start": "cells.temp",
+   "end": "pi.gpio",
+   "dia": 2.5,
+   "bend": 8,
+   "tightest": 7.9,
+   "run": 125,
+   "length": 205,
+   "what": "3-core 28 AWG from both DS18B20 sensors, with a 4.7 kOhm resistor from data to 3.3 V",
+   "note": "Cell temperature",
+   "touching": 0,
+   "points": [
+    [
+     -61.8,
+     62.4,
+     12.5
+    ],
+    [
+     -61.8,
+     62.4,
+     22.5
+    ],
+    [
+     -48.0,
+     104.0,
+     22.5
+    ],
+    [
+     -48.0,
+     104.0,
+     61.0
+    ],
+    [
+     -91.0,
+     104.0,
+     61.0
+    ]
+   ]
+  },
+  {
+   "id": "T2",
+   "group": "power",
+   "start": "splice.12v",
+   "end": "heat_switch",
+   "dia": 4.5,
+   "bend": 14,
+   "tightest": 13.9,
+   "run": 154,
+   "length": 214,
+   "what": "2-core 18 AWG: the plus wire goes to the heat switch and back, with insulated 6.3 mm push-on terminals",
+   "note": "Heat switch in the 12 V lead",
+   "touching": 0,
+   "points": [
+    [
+     -67.0,
+     -1.0,
+     34.5
+    ],
+    [
+     -67.0,
+     -15.0,
+     34.5
+    ],
+    [
+     -66.0,
+     -15.0,
+     -5.2
+    ],
+    [
+     -66.0,
+     97.8,
+     -5.2
+    ]
+   ]
+  },
+  {
+   "id": "U1",
+   "group": "usb",
+   "start": "pi.usb3_top",
+   "end": "hackrf.usb",
+   "dia": 4.5,
+   "bend": 14,
+   "tightest": 13.9,
+   "run": 222,
+   "length": 282,
+   "what": "USB-A to USB-C, USB 2.0",
+   "note": "HackRF",
+   "touching": 0,
+   "points": [
+    [
+     -129.5,
+     -6.9,
+     48.8
+    ],
+    [
+     -129.5,
+     -20.34,
+     48.8
+    ],
+    [
+     -129.0,
+     -43.64,
+     25.5
+    ],
+    [
+     -129.0,
+     -75.0,
+     52.5
+    ],
+    [
+     -27.0,
+     -75.0,
+     52.5
+    ],
+    [
+     -27.0,
+     -80.3,
+     15.0
+    ],
+    [
+     -8.5,
+     -80.3,
+     15.0
+    ]
+   ]
+  },
+  {
+   "id": "U2",
+   "group": "usb",
+   "start": "pi.usb3_low",
+   "end": "usb_hub.up",
+   "dia": 4.5,
+   "bend": 14,
+   "tightest": 13.9,
+   "run": 280,
+   "length": 340,
+   "what": "USB-A to USB-B",
+   "note": "Hub to Pi",
+   "touching": 0,
+   "points": [
+    [
+     -129.5,
+     -6.9,
+     40.8
+    ],
+    [
+     -129.5,
+     -27.0,
+     40.8
+    ],
+    [
+     -28.7,
+     -27.0,
+     40.8
+    ],
+    [
+     -28.7,
+     111.0,
+     46.5
+    ],
+    [
+     -28.7,
+     111.0,
+     17.0
+    ],
+    [
+     -28.7,
+     94.7,
+     17.0
+    ]
+   ]
+  },
+  {
+   "id": "U3",
+   "group": "usb",
+   "start": "pi.usb2_top",
+   "end": "keyboard.usb",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 10.1,
+   "run": 83,
+   "length": 233,
+   "what": "USB-A to right-angle USB-C",
+   "note": "Keyboard",
+   "touching": 0,
+   "points": [
+    [
+     -111.5,
+     -6.9,
+     48.8
+    ],
+    [
+     -111.5,
+     -30.0,
+     48.8
+    ],
+    [
+     -151.0,
+     -30.0,
+     48.8
+    ],
+    [
+     -151.0,
+     -30.0,
+     72.0
+    ],
+    [
+     -151.0,
+     -40.5,
+     72.0
+    ]
+   ]
+  },
+  {
+   "id": "U4",
+   "group": "usb",
+   "start": "pi.usb2_low",
+   "end": "trackpad.usb",
+   "dia": 3.5,
+   "bend": 11,
+   "tightest": 10.9,
+   "run": 500,
+   "length": 590,
+   "what": "The trackpad's own lead (1.6 m), shortened or coiled",
+   "note": "Trackpad",
+   "touching": 0,
+   "points": [
+    [
+     -111.5,
+     -6.9,
+     40.8
+    ],
+    [
+     -111.5,
+     -18.0,
+     40.8
+    ],
+    [
+     -57.0,
+     -18.0,
+     40.8
+    ],
+    [
+     -57.0,
+     120.0,
+     40.8
+    ],
+    [
+     94.3,
+     120.0,
+     40.8
+    ],
+    [
+     94.3,
+     80.4,
+     40.8
+    ],
+    [
+     156.0,
+     80.4,
+     84.5
+    ],
+    [
+     156.0,
+     30.0,
+     84.5
+    ],
+    [
+     143.5,
+     30.0,
+     84.5
+    ]
+   ]
+  },
+  {
+   "id": "U5",
+   "group": "usb",
+   "start": "hub.0",
+   "end": "alfa.usb",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 11.9,
+   "run": 218,
+   "length": 278,
+   "what": "USB-A extension, right-angle at the hub",
+   "note": "Alfa Wi-Fi",
+   "touching": 0,
+   "points": [
+    [
+     13.7,
+     36.1,
+     37.5
+    ],
+    [
+     30.0,
+     36.1,
+     37.5
+    ],
+    [
+     30.0,
+     60.0,
+     61.5
+    ],
+    [
+     -6.0,
+     60.0,
+     61.5
+    ],
+    [
+     -6.0,
+     6.0,
+     31.5
+    ],
+    [
+     -50.87,
+     6.0,
+     31.5
+    ],
+    [
+     -64.37,
+     6.0,
+     18.0
+    ],
+    [
+     -83.6,
+     6.0,
+     18.0
+    ],
+    [
+     -83.6,
+     -7.65,
+     18.0
+    ]
+   ]
+  },
+  {
+   "id": "U6",
+   "group": "usb",
+   "start": "hub.1",
+   "end": "sonoff_zbdongle_p.usb",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 10.1,
+   "run": 372,
+   "length": 432,
+   "what": "USB-A extension, right-angle at the hub",
+   "note": "Sonoff",
+   "touching": 0,
+   "points": [
+    [
+     13.7,
+     22.1,
+     37.5
+    ],
+    [
+     36.0,
+     22.1,
+     37.5
+    ],
+    [
+     36.0,
+     -12.0,
+     37.5
+    ],
+    [
+     36.0,
+     -12.0,
+     61.5
+    ],
+    [
+     6.0,
+     -12.0,
+     61.5
+    ],
+    [
+     -21.0,
+     -12.0,
+     34.5
+    ],
+    [
+     -21.0,
+     -123.0,
+     34.5
+    ],
+    [
+     -118.85,
+     -123.0,
+     34.5
+    ],
+    [
+     -140.6,
+     -123.0,
+     12.75
+    ],
+    [
+     -140.6,
+     -111.9,
+     12.75
+    ]
+   ]
+  },
+  {
+   "id": "U7",
+   "group": "usb",
+   "start": "hub.2",
+   "end": "usb_gps.usb",
+   "dia": 3.5,
+   "bend": 11,
+   "tightest": 7.6,
+   "run": 319,
+   "length": 469,
+   "what": "USB-A to the GPS's plug, right-angle at the hub",
+   "note": "GPS",
+   "touching": 0,
+   "points": [
+    [
+     13.7,
+     8.1,
+     37.5
+    ],
+    [
+     27.0,
+     8.1,
+     37.5
+    ],
+    [
+     27.0,
+     8.1,
+     55.5
+    ],
+    [
+     27.0,
+     -57.0,
+     55.5
+    ],
+    [
+     -130.0,
+     -57.0,
+     55.5
+    ],
+    [
+     -130.0,
+     -9.0,
+     55.5
+    ],
+    [
+     -130.0,
+     -9.0,
+     82.0
+    ],
+    [
+     -130.0,
+     2.5,
+     82.0
+    ]
+   ]
+  },
+  {
+   "id": "U8",
+   "group": "usb",
+   "start": "hub.3",
+   "end": "lora_sx1262.usb",
+   "dia": 3.5,
+   "bend": 11,
+   "tightest": 6.5,
+   "run": 387,
+   "length": 507,
+   "what": "USB-A to USB-C, right-angle at the hub",
+   "note": "LoRa",
+   "touching": 0,
+   "points": [
+    [
+     13.7,
+     -5.9,
+     37.5
+    ],
+    [
+     27.0,
+     -5.9,
+     37.5
+    ],
+    [
+     27.0,
+     30.0,
+     1.6
+    ],
+    [
+     27.0,
+     30.0,
+     -10.5
+    ],
+    [
+     -66.0,
+     30.0,
+     -10.5
+    ],
+    [
+     -66.0,
+     30.0,
+     -40.5
+    ],
+    [
+     -159.0,
+     30.0,
+     -40.5
+    ],
+    [
+     -159.0,
+     -75.0,
+     -44.0
+    ],
+    [
+     -151.4,
+     -75.0,
+     -44.0
+    ]
+   ]
+  },
+  {
+   "id": "U9",
+   "group": "usb",
+   "start": "hub.4",
+   "end": "proxmark3_easy.usb",
+   "dia": 3.5,
+   "bend": 11,
+   "tightest": 9.2,
+   "run": 234,
+   "length": 384,
+   "what": "USB-A to micro-USB, right-angle at both ends",
+   "note": "Proxmark3",
+   "touching": 0,
+   "points": [
+    [
+     13.7,
+     -19.9,
+     37.5
+    ],
+    [
+     54.0,
+     -19.9,
+     37.5
+    ],
+    [
+     54.0,
+     96.0,
+     37.5
+    ],
+    [
+     18.0,
+     96.0,
+     37.5
+    ],
+    [
+     18.0,
+     79.3,
+     83.0
+    ],
+    [
+     8.5,
+     79.3,
+     83.0
+    ]
+   ]
+  },
+  {
+   "id": "U10",
+   "group": "usb",
+   "start": "hub.5",
+   "end": "rtl_sdr.usb",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 11.9,
+   "run": 276,
+   "length": 336,
+   "what": "USB-A extension, right-angle at the hub",
+   "note": "RTL-SDR",
+   "touching": 0,
+   "points": [
+    [
+     13.7,
+     -33.9,
+     37.5
+    ],
+    [
+     84.0,
+     -33.9,
+     37.5
+    ],
+    [
+     84.0,
+     120.0,
+     37.5
+    ],
+    [
+     128.6,
+     120.0,
+     12.5
+    ],
+    [
+     128.6,
+     103.9,
+     12.5
+    ]
+   ]
+  },
+  {
+   "id": "U11",
+   "group": "usb",
+   "start": "switch_hub.p3",
+   "end": "panel.usb_c",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 10.1,
+   "run": 313,
+   "length": 433,
+   "what": "USB-A to panel USB-C socket, down-angle at the switched hub",
+   "note": "Tool port",
+   "touching": 0,
+   "points": [
+    [
+     48.0,
+     69.0,
+     39.5
+    ],
+    [
+     48.0,
+     69.0,
+     28.5
+    ],
+    [
+     48.0,
+     21.0,
+     28.5
+    ],
+    [
+     48.0,
+     -36.0,
+     49.0
+    ],
+    [
+     -123.0,
+     -36.0,
+     49.0
+    ],
+    [
+     -123.0,
+     -64.0,
+     49.0
+    ],
+    [
+     -135.5,
+     -64.0,
+     49.0
+    ]
+   ]
+  },
+  {
+   "id": "U12",
+   "group": "usb",
+   "start": "hub.6",
+   "end": "switch_hub.up",
+   "dia": 4.5,
+   "bend": 14,
+   "tightest": 13.9,
+   "run": 376,
+   "length": 436,
+   "what": "USB-A extension, right-angle at the hub",
+   "note": "Hub to switched hub",
+   "touching": 0,
+   "points": [
+    [
+     13.7,
+     -47.9,
+     37.5
+    ],
+    [
+     90.0,
+     -47.9,
+     37.5
+    ],
+    [
+     90.0,
+     69.0,
+     37.5
+    ],
+    [
+     90.0,
+     69.0,
+     7.5
+    ],
+    [
+     32.5,
+     69.0,
+     7.5
+    ],
+    [
+     -18.0,
+     69.0,
+     58.0
+    ],
+    [
+     -18.0,
+     30.0,
+     58.0
+    ],
+    [
+     -2.0,
+     30.0,
+     58.0
+    ]
+   ]
+  },
+  {
+   "id": "U13",
+   "group": "usb",
+   "start": "switch_hub.p2",
+   "end": "mini_hub.up",
+   "dia": 3.5,
+   "bend": 11,
+   "tightest": 10.9,
+   "run": 201,
+   "length": 231,
+   "what": "USB-A plug lead, down-angle, soldered to the small hub",
+   "note": "Switched hub to small hub",
+   "touching": 0,
+   "points": [
+    [
+     78.0,
+     69.0,
+     39.5
+    ],
+    [
+     78.0,
+     69.0,
+     19.5
+    ],
+    [
+     42.0,
+     69.0,
+     19.5
+    ],
+    [
+     42.0,
+     -15.0,
+     19.5
+    ],
+    [
+     42.0,
+     -15.0,
+     60.5
+    ],
+    [
+     25.5,
+     1.5,
+     60.5
+    ],
+    [
+     9.3,
+     1.5,
+     60.5
+    ]
+   ]
+  },
+  {
+   "id": "U14",
+   "group": "usb",
+   "start": "switch_hub.p1",
+   "end": "hdmi_capture.usb",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 7.1,
+   "run": 137,
+   "length": 197,
+   "what": "USB-A extension, down-angle at the hub, right-angle at the adapter",
+   "note": "HDMI capture",
+   "touching": 0,
+   "points": [
+    [
+     108.0,
+     69.0,
+     39.5
+    ],
+    [
+     108.0,
+     69.0,
+     22.5
+    ],
+    [
+     108.0,
+     42.0,
+     22.5
+    ],
+    [
+     108.0,
+     42.0,
+     49.5
+    ],
+    [
+     108.0,
+     58.5,
+     49.5
+    ],
+    [
+     60.0,
+     58.5,
+     49.5
+    ],
+    [
+     60.0,
+     58.5,
+     32.0
+    ]
+   ]
+  },
+  {
+   "id": "U15",
+   "group": "usb",
+   "start": "switch_hub.p4",
+   "end": "panda_pau0f.usb",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 7.1,
+   "run": 56,
+   "length": 116,
+   "what": "USB-A extension, right-angle at both ends",
+   "note": "Panda Wi-Fi",
+   "touching": 0,
+   "points": [
+    [
+     127.5,
+     50.5,
+     58.0
+    ],
+    [
+     127.5,
+     60.0,
+     58.0
+    ],
+    [
+     127.5,
+     60.0,
+     43.5
+    ],
+    [
+     113.9,
+     90.4,
+     43.5
+    ],
+    [
+     113.9,
+     90.4,
+     35.0
+    ]
+   ]
+  },
+  {
+   "id": "U16",
+   "group": "usb",
+   "start": "mini_hub.d1",
+   "end": "nrf52840_dongle_1.usb",
+   "dia": 3.5,
+   "bend": 11,
+   "tightest": 10.9,
+   "run": 426,
+   "length": 546,
+   "what": "USB-A socket lead, soldered to the small hub",
+   "note": "nRF52840 no. 1",
+   "touching": 0,
+   "points": [
+    [
+     -29.3,
+     13.0,
+     60.5
+    ],
+    [
+     -45.0,
+     13.0,
+     60.5
+    ],
+    [
+     -45.0,
+     36.0,
+     37.5
+    ],
+    [
+     -45.0,
+     99.0,
+     37.5
+    ],
+    [
+     -12.0,
+     99.0,
+     37.5
+    ],
+    [
+     -12.0,
+     99.0,
+     -45.0
+    ],
+    [
+     -89.5,
+     99.0,
+     -45.0
+    ],
+    [
+     -89.5,
+     -47.0,
+     -45.0
+    ]
+   ]
+  },
+  {
+   "id": "U17",
+   "group": "usb",
+   "start": "mini_hub.d2",
+   "end": "nrf52840_dongle_2.usb",
+   "dia": 3.5,
+   "bend": 11,
+   "tightest": 10.9,
+   "run": 393,
+   "length": 513,
+   "what": "USB-A socket lead, soldered to the small hub",
+   "note": "nRF52840 no. 2",
+   "touching": 0,
+   "points": [
+    [
+     -29.3,
+     6.5,
+     60.5
+    ],
+    [
+     -42.0,
+     6.5,
+     60.5
+    ],
+    [
+     -42.0,
+     6.5,
+     37.5
+    ],
+    [
+     -12.0,
+     6.5,
+     37.5
+    ],
+    [
+     -12.0,
+     93.0,
+     37.5
+    ],
+    [
+     -12.0,
+     93.0,
+     -10.5
+    ],
+    [
+     -107.6,
+     93.0,
+     -10.5
+    ],
+    [
+     -142.1,
+     93.0,
+     -45.0
+    ],
+    [
+     -142.1,
+     15.6,
+     -45.0
+    ]
+   ]
+  },
+  {
+   "id": "U18",
+   "group": "usb",
+   "start": "mini_hub.d3",
+   "end": "tigard.usb",
+   "dia": 3.5,
+   "bend": 11,
+   "tightest": 10.9,
+   "run": 91,
+   "length": 131,
+   "what": "USB-C right-angle plug lead, soldered to the small hub",
+   "note": "Tigard",
+   "touching": 0,
+   "points": [
+    [
+     -29.3,
+     0.0,
+     60.5
+    ],
+    [
+     -48.0,
+     0.0,
+     60.5
+    ],
+    [
+     -94.0,
+     0.0,
+     83.0
+    ],
+    [
+     -94.0,
+     25.5,
+     83.0
+    ]
+   ]
+  },
+  {
+   "id": "U19",
+   "group": "usb",
+   "start": "mini_hub.d4",
+   "end": "usb_ethernet.usb",
+   "dia": 3.5,
+   "bend": 11,
+   "tightest": 7.6,
+   "run": 184,
+   "length": 244,
+   "what": "The adapter's own lead, or a USB-A socket lead, soldered to the small hub",
+   "note": "Second Ethernet",
+   "touching": 0,
+   "points": [
+    [
+     9.3,
+     11.5,
+     60.5
+    ],
+    [
+     19.76,
+     11.5,
+     60.5
+    ],
+    [
+     36.76,
+     11.5,
+     43.5
+    ],
+    [
+     96.0,
+     11.5,
+     43.5
+    ],
+    [
+     96.0,
+     75.0,
+     43.5
+    ],
+    [
+     96.0,
+     75.0,
+     15.5
+    ],
+    [
+     96.0,
+     66.0,
+     15.5
+    ]
+   ]
+  },
+  {
+   "id": "A1",
+   "group": "antenna",
+   "start": "alfa.ant_a",
+   "end": "panel.ant_b",
+   "dia": 2.6,
+   "bend": 13,
+   "tightest": 7.7,
+   "run": 188,
+   "length": 268,
+   "what": "RG316, RP-SMA to RP-SMA panel socket",
+   "note": "Alfa antenna 1",
+   "touching": 0,
+   "points": [
+    [
+     -45.6,
+     -92.8,
+     24.5
+    ],
+    [
+     -45.6,
+     -92.8,
+     43.5
+    ],
+    [
+     -45.6,
+     -33.0,
+     43.5
+    ],
+    [
+     -135.0,
+     -33.0,
+     43.5
+    ],
+    [
+     -135.0,
+     -16.0,
+     48.0
+    ],
+    [
+     -150.5,
+     -16.0,
+     48.0
+    ]
+   ]
+  },
+  {
+   "id": "A2",
+   "group": "antenna",
+   "start": "alfa.ant_b",
+   "end": "panel.ant_a",
+   "dia": 2.6,
+   "bend": 13,
+   "tightest": 12.9,
+   "run": 286,
+   "length": 366,
+   "what": "RG316, RP-SMA to RP-SMA panel socket",
+   "note": "Alfa antenna 2",
+   "touching": 0,
+   "points": [
+    [
+     -121.6,
+     -92.8,
+     24.5
+    ],
+    [
+     -121.6,
+     -92.8,
+     52.5
+    ],
+    [
+     -150.0,
+     -92.8,
+     52.5
+    ],
+    [
+     -150.0,
+     -92.8,
+     25.5
+    ],
+    [
+     -123.0,
+     -92.8,
+     25.5
+    ],
+    [
+     -123.0,
+     -92.8,
+     -1.5
+    ],
+    [
+     -123.0,
+     12.0,
+     -1.5
+    ],
+    [
+     -123.0,
+     12.0,
+     32.0
+    ],
+    [
+     -123.0,
+     -16.0,
+     32.0
+    ],
+    [
+     -150.5,
+     -16.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "id": "A3",
+   "group": "antenna",
+   "start": "hackrf.ant",
+   "end": "wall.hackrf",
+   "dia": 2.6,
+   "bend": 13,
+   "tightest": 13,
+   "run": 33,
+   "length": 113,
+   "what": "RG316, SMA to SMA panel socket, right-angle at both ends",
+   "note": "HackRF antenna",
+   "touching": 0,
+   "points": [
+    [
+     147.0,
+     -80.3,
+     21.5
+    ],
+    [
+     147.0,
+     -80.3,
+     45.0
+    ],
+    [
+     152.0,
+     -66.5,
+     45.0
+    ]
+   ]
+  },
+  {
+   "id": "A4",
+   "group": "antenna",
+   "start": "rtl_sdr.ant",
+   "end": "wall.rtl_sdr",
+   "dia": 2.6,
+   "bend": 13,
+   "tightest": 12.9,
+   "run": 163,
+   "length": 243,
+   "what": "RG316, SMA to SMA panel socket",
+   "note": "RTL-SDR antenna",
+   "touching": 0,
+   "points": [
+    [
+     128.6,
+     -29.6,
+     19.0
+    ],
+    [
+     128.6,
+     -29.6,
+     45.0
+    ],
+    [
+     102.0,
+     -29.6,
+     45.0
+    ],
+    [
+     102.0,
+     52.0,
+     45.0
+    ],
+    [
+     147.5,
+     52.0,
+     45.0
+    ]
+   ]
+  },
+  {
+   "id": "A5",
+   "group": "antenna",
+   "start": "strip.sma",
+   "end": "park.strip",
+   "dia": 2.6,
+   "bend": 13,
+   "tightest": 12.9,
+   "run": 133,
+   "length": 193,
+   "what": "RG316, SMA to SMA",
+   "note": "ADS-B strip lead, parked by the RTL-SDR's wall socket",
+   "touching": 0,
+   "points": [
+    [
+     41.5,
+     103.0,
+     79.3
+    ],
+    [
+     123.0,
+     103.0,
+     79.3
+    ],
+    [
+     123.0,
+     62.0,
+     56.0
+    ],
+    [
+     138.5,
+     62.0,
+     56.0
+    ]
+   ]
+  },
+  {
+   "id": "A6",
+   "group": "antenna",
+   "start": "lora_sx1262.ant",
+   "end": "lora_sticker",
+   "dia": 1.2,
+   "bend": 5,
+   "tightest": 3.4,
+   "run": 82,
+   "length": 112,
+   "what": "The antenna's own thin lead, U.FL",
+   "note": "LoRa sticker antenna",
+   "touching": 0,
+   "points": [
+    [
+     -106.4,
+     -75.0,
+     -48.0
+    ],
+    [
+     -106.4,
+     -75.0,
+     -52.0
+    ],
+    [
+     -75.0,
+     -75.0,
+     -52.0
+    ],
+    [
+     -75.0,
+     -124.9,
+     -52.0
+    ]
+   ]
+  },
+  {
+   "id": "D1",
+   "group": "data",
+   "start": "pi.ethernet",
+   "end": "panel.ethernet",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 13,
+   "run": 34,
+   "length": 134,
+   "what": "Slim Cat 6 lead to panel socket, side exit at the panel",
+   "note": "Ethernet",
+   "touching": 0,
+   "points": [
+    [
+     -148.3,
+     1.0,
+     43.7
+    ],
+    [
+     -148.3,
+     -32.5,
+     40.0
+    ]
+   ]
+  },
+  {
+   "id": "D4",
+   "group": "data",
+   "start": "hdmi_capture.hdmi",
+   "end": "panel.hdmi",
+   "dia": 4.5,
+   "bend": 18,
+   "tightest": 17.9,
+   "run": 246,
+   "length": 326,
+   "what": "Slim HDMI lead to panel socket, right-angle at the adapter",
+   "note": "HDMI in",
+   "touching": 0,
+   "points": [
+    [
+     60.0,
+     -21.0,
+     34.0
+    ],
+    [
+     60.0,
+     -21.0,
+     52.5
+    ],
+    [
+     60.0,
+     -64.0,
+     52.5
+    ],
+    [
+     -93.5,
+     -64.0,
+     52.5
+    ],
+    [
+     -114.0,
+     -64.0,
+     32.0
+    ],
+    [
+     -133.5,
+     -64.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "id": "D5",
+   "group": "data",
+   "start": "usb_ethernet.net",
+   "end": "panel.ethernet_2",
+   "dia": 4.0,
+   "bend": 12,
+   "tightest": 10.1,
+   "run": 333,
+   "length": 413,
+   "what": "Slim Cat 6 lead to panel socket, side exit at the panel",
+   "note": "Second Ethernet",
+   "touching": 0,
+   "points": [
+    [
+     96.0,
+     -3.0,
+     15.5
+    ],
+    [
+     96.0,
+     -21.0,
+     15.5
+    ],
+    [
+     96.0,
+     -21.0,
+     49.5
+    ],
+    [
+     -51.0,
+     -21.0,
+     49.5
+    ],
+    [
+     -51.0,
+     -21.0,
+     10.5
+    ],
+    [
+     -104.2,
+     -21.0,
+     10.5
+    ],
+    [
+     -125.5,
+     -21.0,
+     31.8
+    ],
+    [
+     -148.3,
+     -21.0,
+     31.8
+    ],
+    [
+     -148.3,
+     -32.5,
+     31.8
+    ]
+   ]
+  }
+ ]
+}

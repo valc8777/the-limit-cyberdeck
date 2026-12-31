@@ -1,0 +1,29 @@
+partdown 2
+part "Closing strap" {
+  material "Nylon webbing"
+  made by sew
+
+  // 25 mm webbing right round the case, over the lid and the tray, with a side-release buckle on the front side. Keeps the lid shut and the tray on while walking; the magnets only place them.
+  sketch loop_plan on yz(-12.5) {
+    outer = rect(263.2, 274.4, center: [0, 57.4])
+    inner = rect(260.4, 271.6, center: [0, 57.4])
+    outline = outer - inner
+  }
+  loop = extrude(loop_plan, 25)
+  // The buckle, for looks: a slotted body with two side windows
+  sketch buckle_plan on xz(131.6) {
+    body = rect(32, 52, center: [0, 88], corner: 4)
+    window_a = rect(5, 14, center: [-11, 92])
+    window_b = rect(5, 14, center: [11, 92])
+    bar = rect(26, 3, center: [0, 68])
+    outline = body - window_a - window_b - bar
+  }
+  buckle = extrude(buckle_plan, 9)
+  color loop.sides "#2e3b2e"
+  color loop.start "#2e3b2e"
+  color loop.end "#2e3b2e"
+  color buckle.sides "#1b1b1b"
+  color buckle.start "#1b1b1b"
+  color buckle.end "#1b1b1b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

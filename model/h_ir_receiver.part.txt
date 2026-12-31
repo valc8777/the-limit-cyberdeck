@@ -1,0 +1,22 @@
+partdown 2
+part "Holder: ir_receiver" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 25.3 x 17.7 x 7.1 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(31.7, 24.1, corner: 2) }
+  body = extrude(base_plan, 6.55)
+  sketch pocket_plan on xy(6.55) {
+    inside = rect(25.7, 18.1)
+    cable_ends = rect(35.7, 10.86)
+    outline = inside + cable_ends
+  }
+  pocket = cut(pocket_plan, depth: 3.55)
+  // Groove for a 6 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(7, 28.1) }
+  groove = cut(groove_plan, depth: 1.5)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-9.25, 0], [9.25, 0]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

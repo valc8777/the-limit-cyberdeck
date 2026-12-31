@@ -1,0 +1,22 @@
+partdown 2
+part "Holder: hdmi_capture" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 65 x 30 x 15 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(71.4, 36.4, corner: 2) }
+  body = extrude(base_plan, 10.5)
+  sketch pocket_plan on xy(10.5) {
+    inside = rect(65.4, 30.4)
+    cable_ends = rect(75.4, 23.5)
+    outline = inside + cable_ends
+  }
+  pocket = cut(pocket_plan, depth: 7.5)
+  // Groove for a 20 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(21, 40.4) }
+  groove = cut(groove_plan, depth: 1.5)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-29.1, 0], [29.1, 0]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

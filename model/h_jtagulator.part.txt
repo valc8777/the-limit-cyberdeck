@@ -1,0 +1,27 @@
+partdown 2
+part "Holder: jtagulator" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 152.5 x 57.7 x 13.4 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(158.9, 64.1, corner: 2) }
+  body = extrude(base_plan, 9.7)
+  sketch pocket_plan on xy(9.7) {
+    inside = rect(152.9, 58.1)
+    cable_ends = rect(162.9, 46.1)
+    outline = inside + cable_ends
+  }
+  pocket = cut(pocket_plan, depth: 6.7)
+  // Groove for a 20 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(21, 68.1) }
+  groove = cut(groove_plan, depth: 1.5)
+  sketch window_plan on xy(3) {
+    w0 = rect(51.45, 36.1, center: [-40.73, 0], corner: 3)
+    w1 = rect(51.45, 36.1, center: [40.73, 0], corner: 3)
+  }
+  windows = cut(window_plan, depth: 3)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-72.85, -24.05], [-72.85, 24.05], [72.85, -24.05], [72.85, 24.05]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

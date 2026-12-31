@@ -1,0 +1,43 @@
+partdown 2
+part "Backpack screen lid" {
+  material "PETG"
+  made by print(walls: 6, infill: 40)
+
+  // The screen lid: the 3 mm top lid, hinged on the back edge (see lid_hinge below)
+  sketch top_lid_plan on xy(120) { outline = rect(330, 260) }
+  top_lid = extrude(top_lid_plan, 3)
+
+
+  // Magnet seats for the harness cover (cover.part) in transit: when the deck is worn and the cover isn't needed as a ground stand, it unclips from the back pad and clips flat here instead, centered on the lid so it reads as resting on the closed lid rather than stuck in one corner. All 4 seats now, matching the cover's own 4 corner magnets. The cover's own joint is off the shell (shell.cover_transit_frame), not off this lid, so it stays put if the lid is ever opened while the cover is still clipped on -- it was previously parented to this lid's own hinge-moving frame, which dragged it along whenever the lid rotated.
+  sketch cover_transit_seats_plan on xy(123) {
+    seat_a = circle(d: 10.1, center: [-155, 120])
+    seat_b = circle(d: 10.1, center: [155, 120])
+    seat_c = circle(d: 10.1, center: [-155, -120])
+    seat_d = circle(d: 10.1, center: [155, -120])
+    outline = seat_a + seat_b + seat_c + seat_d
+  }
+  cover_transit_seats = cut(cover_transit_seats_plan, depth: 1.6)
+
+  // Latch magnets, straight above the ones in latch_magnet_block.part. They used to miss by 13.5 mm.
+  sketch lid_latch_seats_plan on xy(121.6) {
+    seat_a = circle(d: 10.1, center: [-155, -104])
+    seat_b = circle(d: 10.1, center: [155, -104])
+  }
+  lid_latch_seats = cut(lid_latch_seats_plan, depth: 1.6)
+  // Screw holes: countersunk for the screen bezel, plain for the hinge leaves.
+  frame top_face = place(origin: [0, 0, 123], z: [0, 0, 1], x: [1, 0, 0])
+  bezel_screws = hole(top_face, at: [[-104, -109], [-104, -41], [-104, 27], [-104, 81], [-104, 107], [104, -109], [104, -41], [104, 27], [104, 81], [104, 107]], d: 3.4, countersink_d: 6.6)
+  hinge_screws = hole(top_face, at: [[-138.4, 120.5], [-101.6, 120.5], [101.6, 120.5], [138.4, 120.5]], d: 4.5)
+  // Screws for the steel side plates; the second pair also holds the cords' eyes
+  cord_screws = hole(top_face, at: [[-142, 40], [142, 40], [-142, -32], [142, -32], [-138, -72], [138, -72], [-138, -114], [138, -114]], d: 3.4, countersink_d: 6.6)
+
+  // Frame at the deck's origin, so the assembly can place this lid on the deck
+  frame lid_origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  // Hinge on the lid's back edge, at the top of the back wall. Its axis runs along X, so the screen folds up and over the keyboard. rough
+  frame lid_hinge = place(origin: [0, 133.2, 126.2], z: [-1, 0, 0], x: [0, 0, 1])
+
+  color top_lid.top "#8a8f98"
+  color top_lid.sides "#8a8f98"
+  color top_lid.bottom "#8a8f98"
+}

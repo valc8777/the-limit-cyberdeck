@@ -1,0 +1,13 @@
+partdown 2
+part "Hinge backing plate, case" {
+  material "6061-T6"
+  made by laser then drill
+  color "#c2c7cf"
+
+  // Hinge holes 36.8 mm apart, scaled from a photo: mark them through the real hinge. Tap them M4 (drill 3.3)
+  sketch plan on xy { outline = rect(50, 14, corner: 2) }
+  body = extrude(plan, 3)
+  frame wall_side = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(wall_side, at: [[-18.4, -3.5], [18.4, -3.5]], d: 3.3)
+  frame seat = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+}

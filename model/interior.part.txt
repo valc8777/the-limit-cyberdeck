@@ -1,0 +1,314 @@
+partdown 2
+part "Backpack deck interior" {
+  made by "bought"
+
+  // Plain boxes for the bought parts, each sitting in its printed holder. rough: sizes and their sources are in custom_parts/devices.py; boxes only, no plugs or cables
+  sketch hackrf_plan on xy(6) { outline = rect(124, 80, center: [78, -80.3]) }
+  hackrf = extrude(hackrf_plan, 18)
+  color hackrf.sides "#3a7bd5"
+  color hackrf.start "#3a7bd5"
+  color hackrf.end "#3a7bd5"
+  sketch usb_hub_plan on xy(6) { outline = rect(51, 138, center: [-17.7, -0.8]) }
+  usb_hub = extrude(usb_hub_plan, 22.5)
+  color usb_hub.sides "#c9a227"
+  color usb_hub.start "#c9a227"
+  color usb_hub.end "#c9a227"
+  sketch alfa_plan on xy(6) { outline = rect(62, 85.3, center: [-83.6, -78.8]) }
+  alfa = extrude(alfa_plan, 24)
+  color alfa.sides "#3a7bd5"
+  color alfa.start "#3a7bd5"
+  color alfa.end "#3a7bd5"
+  sketch sonoff_zbdongle_p_plan on xy(6) { outline = rect(25.5, 87, center: [-140.6, -39.9]) }
+  sonoff_zbdongle_p = extrude(sonoff_zbdongle_p_plan, 13.5)
+  color sonoff_zbdongle_p.sides "#3a7bd5"
+  color sonoff_zbdongle_p.start "#3a7bd5"
+  color sonoff_zbdongle_p.end "#3a7bd5"
+  sketch rtl_sdr_plan on xy(6) { outline = rect(27, 98, center: [128.6, 26.4]) }
+  rtl_sdr = extrude(rtl_sdr_plan, 13)
+  color rtl_sdr.sides "#3a7bd5"
+  color rtl_sdr.start "#3a7bd5"
+  color rtl_sdr.end "#3a7bd5"
+  sketch hdmi_capture_plan on xy(6) { outline = rect(30, 65, center: [60, 19]) }
+  hdmi_capture = extrude(hdmi_capture_plan, 15)
+  color hdmi_capture.sides "#c9a227"
+  color hdmi_capture.start "#c9a227"
+  color hdmi_capture.end "#c9a227"
+  sketch panda_pau0f_plan on xy(6) { outline = rect(70, 25, center: [71.9, 90.4]) }
+  panda_pau0f = extrude(panda_pau0f_plan, 21)
+  color panda_pau0f.sides "#3a7bd5"
+  color panda_pau0f.start "#3a7bd5"
+  color panda_pau0f.end "#3a7bd5"
+  sketch usbc_splitter_plan on xy(6) { outline = rect(33, 28, center: [-7.5, -106.3]) }
+  usbc_splitter = extrude(usbc_splitter_plan, 11.5)
+  color usbc_splitter.sides "#c9a227"
+  color usbc_splitter.start "#c9a227"
+  color usbc_splitter.end "#c9a227"
+  sketch ft232h_plan on xy(6) { outline = rect(23, 38, center: [17.2, 95.7]) }
+  ft232h = extrude(ft232h_plan, 4)
+  color ft232h.sides "#c9a227"
+  color ft232h.start "#c9a227"
+  color ft232h.end "#c9a227"
+  sketch crazyradio_plan on xy(6) { outline = rect(58, 16, center: [-80.4, 4.5]) }
+  crazyradio = extrude(crazyradio_plan, 6.5)
+  color crazyradio.sides "#3a7bd5"
+  color crazyradio.start "#3a7bd5"
+  color crazyradio.end "#3a7bd5"
+  sketch ir_receiver_plan on xy(6) { outline = rect(25.3, 17.7, center: [-30.4, 103.8]) }
+  ir_receiver = extrude(ir_receiver_plan, 7.1)
+  color ir_receiver.sides "#c9a227"
+  color ir_receiver.start "#c9a227"
+  color ir_receiver.end "#c9a227"
+  sketch espkey_plan on xy(6) { outline = rect(16, 20, center: [25.7, -22.1]) }
+  espkey = extrude(espkey_plan, 10)
+  color espkey.sides "#2fa36b"
+  color espkey.start "#2fa36b"
+  color espkey.end "#2fa36b"
+  sketch usb_ethernet_plan on xy(6) { outline = rect(19, 34, center: [96, 40.5]) }
+  usb_ethernet = extrude(usb_ethernet_plan, 19)
+  color usb_ethernet.sides "#c9a227"
+  color usb_ethernet.start "#c9a227"
+  color usb_ethernet.end "#c9a227"
+  sketch uhf_reader_plan on xy(-27) { outline = rect(105, 70, center: [-104, -12.6]) }
+  uhf_reader = extrude(uhf_reader_plan, 11)
+  color uhf_reader.sides "#3a7bd5"
+  color uhf_reader.start "#3a7bd5"
+  color uhf_reader.end "#3a7bd5"
+  sketch nanovna_h4_plan on xy(-27) { outline = rect(133, 75, center: [22, -9.8]) }
+  nanovna_h4 = extrude(nanovna_h4_plan, 18)
+  color nanovna_h4.sides "#c9a227"
+  color nanovna_h4.start "#c9a227"
+  color nanovna_h4.end "#c9a227"
+  sketch k18_rf_detector_plan on xy(-27) { outline = rect(56, 117, center: [124.7, 10.1]) }
+  k18_rf_detector = extrude(k18_rf_detector_plan, 20)
+  color k18_rf_detector.sides "#c9a227"
+  color k18_rf_detector.start "#c9a227"
+  color k18_rf_detector.end "#c9a227"
+  sketch chipwhisperer_nano_plan on xy(-27) { outline = rect(85, 55, center: [-114, 59.3]) }
+  chipwhisperer_nano = extrude(chipwhisperer_nano_plan, 20)
+  color chipwhisperer_nano.sides "#c9a227"
+  color chipwhisperer_nano.start "#c9a227"
+  color chipwhisperer_nano.end "#c9a227"
+  sketch lan_tap_plan on xy(-27) { outline = rect(55, 55, center: [-37, 64.7]) }
+  lan_tap = extrude(lan_tap_plan, 14)
+  color lan_tap.sides "#c9a227"
+  color lan_tap.start "#c9a227"
+  color lan_tap.end "#c9a227"
+  sketch logic_analyzer_plan on xy(-27) { outline = rect(54.7, 27.4, center: [24.9, 50.9]) }
+  logic_analyzer = extrude(logic_analyzer_plan, 14.1)
+  color logic_analyzer.sides "#c9a227"
+  color logic_analyzer.start "#c9a227"
+  color logic_analyzer.end "#c9a227"
+  sketch pico_2_h_plan on xy(-27) { outline = rect(21, 52.3, center: [70.9, 62.1]) }
+  pico_2_h = extrude(pico_2_h_plan, 12)
+  color pico_2_h.sides "#c9a227"
+  color pico_2_h.start "#c9a227"
+  color pico_2_h.end "#c9a227"
+  sketch purethermal_3_plan on xy(-27) { outline = rect(28.9, 25.8, center: [11.9, 86.8]) }
+  purethermal_3 = extrude(purethermal_3_plan, 12)
+  color purethermal_3.sides "#c9a227"
+  color purethermal_3.start "#c9a227"
+  color purethermal_3.end "#c9a227"
+  sketch chameleon_ultra_plan on xy(-27) { outline = rect(40, 24, center: [109.6, 88.8]) }
+  chameleon_ultra = extrude(chameleon_ultra_plan, 8)
+  color chameleon_ultra.sides "#2fa36b"
+  color chameleon_ultra.start "#2fa36b"
+  color chameleon_ultra.end "#2fa36b"
+  sketch pomona_clip_plan on xy(-27) { outline = rect(11, 44, center: [40.1, 94.8]) }
+  pomona_clip = extrude(pomona_clip_plan, 10)
+  color pomona_clip.sides "#c9a227"
+  color pomona_clip.start "#c9a227"
+  color pomona_clip.end "#c9a227"
+  sketch pick_case_plan on xy(-27) { outline = rect(152, 57, center: [-80, -85.5]) }
+  pick_case = extrude(pick_case_plan, 20)
+  color pick_case.sides "#c9a227"
+  color pick_case.start "#c9a227"
+  color pick_case.end "#c9a227"
+  sketch jtagulator_plan on xy(-27) { outline = rect(152.5, 57.7, center: [80, -85.5]) }
+  jtagulator = extrude(jtagulator_plan, 13.4)
+  color jtagulator.sides "#c9a227"
+  color jtagulator.start "#c9a227"
+  color jtagulator.end "#c9a227"
+  sketch canable_2_plan on xy(-45) { outline = rect(45, 16, center: [110, -30]) }
+  canable_2 = extrude(canable_2_plan, 4)
+  color canable_2.sides "#c9a227"
+  color canable_2.start "#c9a227"
+  color canable_2.end "#c9a227"
+  sketch nrf52840_dongle_1_plan on xy(-45) { outline = rect(18, 46, center: [-89.5, -98.5]) }
+  nrf52840_dongle_1 = extrude(nrf52840_dongle_1_plan, 4)
+  color nrf52840_dongle_1.sides "#3a7bd5"
+  color nrf52840_dongle_1.start "#3a7bd5"
+  color nrf52840_dongle_1.end "#3a7bd5"
+  sketch lora_sx1262_plan on xy(-47) { outline = rect(21, 17.8, center: [-118.4, -75]) }
+  lora_sx1262 = extrude(lora_sx1262_plan, 6)
+  color lora_sx1262.sides "#3a7bd5"
+  color lora_sx1262.start "#3a7bd5"
+  color lora_sx1262.end "#3a7bd5"
+  sketch nrf52840_dongle_2_plan on xy(-45) { outline = rect(18, 46, center: [-142.1, -35.9]) }
+  nrf52840_dongle_2 = extrude(nrf52840_dongle_2_plan, 4)
+  color nrf52840_dongle_2.sides "#3a7bd5"
+  color nrf52840_dongle_2.start "#3a7bd5"
+  color nrf52840_dongle_2.end "#3a7bd5"
+  sketch cynthion_plan on xy(-56) { outline = rect(60, 72, center: [110, 30]) }
+  cynthion = extrude(cynthion_plan, 15)
+  color cynthion.sides "#c9a227"
+  color cynthion.start "#c9a227"
+  color cynthion.end "#c9a227"
+  sketch acr39u_reader_plan on xy(-69) { outline = rect(72.2, 69, center: [-120, 0]) }
+  acr39u_reader = extrude(acr39u_reader_plan, 14.5)
+  color acr39u_reader.sides "#2fa36b"
+  color acr39u_reader.start "#2fa36b"
+  color acr39u_reader.end "#2fa36b"
+  sketch basys3_plan on xy(-69) { outline = rect(122, 71, center: [0, 40]) }
+  basys3 = extrude(basys3_plan, 30)
+  color basys3.sides "#c9a227"
+  color basys3.start "#c9a227"
+  color basys3.end "#c9a227"
+  sketch machina_pick_gun_plan on xy(-69) { outline = rect(215, 35, center: [35, -85.5]) }
+  machina_pick_gun = extrude(machina_pick_gun_plan, 35)
+  color machina_pick_gun.sides "#c9a227"
+  color machina_pick_gun.start "#c9a227"
+  color machina_pick_gun.end "#c9a227"
+  sketch ant500_plan on xy(-69) { outline = rect(200, 12, center: [-50, -53]) }
+  ant500 = extrude(ant500_plan, 12)
+  color ant500.sides "#3a7bd5"
+  color ant500.start "#3a7bd5"
+  color ant500.end "#3a7bd5"
+  sketch trackpad_plan on xy(78) { outline = rect(86, 75, center: [88, 30]) }
+  trackpad = extrude(trackpad_plan, 13)
+  color trackpad.sides "#8a6fd1"
+  color trackpad.start "#8a6fd1"
+  color trackpad.end "#8a6fd1"
+  sketch proxmark3_easy_plan on xy(78) { outline = rect(54, 86.6, center: [-5, 31]) }
+  proxmark3_easy = extrude(proxmark3_easy_plan, 15.8)
+  color proxmark3_easy.sides "#2fa36b"
+  color proxmark3_easy.start "#2fa36b"
+  color proxmark3_easy.end "#2fa36b"
+  sketch tigard_plan on xy(78) { outline = rect(46, 46, center: [-65, 40]) }
+  tigard = extrude(tigard_plan, 12)
+  color tigard.sides "#c9a227"
+  color tigard.start "#c9a227"
+  color tigard.end "#c9a227"
+  sketch usb_gps_plan on xy(78) { outline = rect(30, 30, center: [-130, 40]) }
+  usb_gps = extrude(usb_gps_plan, 8)
+  color usb_gps.sides "#3a7bd5"
+  color usb_gps.start "#3a7bd5"
+  color usb_gps.end "#3a7bd5"
+  sketch power_splitter_plan on xy(46) { outline = rect(32, 20, center: [-65, 34]) }
+  power_splitter = extrude(power_splitter_plan, 17)
+  color power_splitter.sides "#d9534f"
+  color power_splitter.start "#d9534f"
+  color power_splitter.end "#d9534f"
+  sketch switch_hub_plan on xy(54) { outline = rect(85, 56, center: [78, 34]) }
+  switch_hub = extrude(switch_hub_plan, 9)
+  color switch_hub.sides "#c9a227"
+  color switch_hub.start "#c9a227"
+  color switch_hub.end "#c9a227"
+  sketch mini_hub_plan on xy(58.2) { outline = rect(31.6, 20.4, center: [-10, 6.5]) }
+  mini_hub = extrude(mini_hub_plan, 4.8)
+  color mini_hub.sides "#c9a227"
+  color mini_hub.start "#c9a227"
+  color mini_hub.end "#c9a227"
+  // Raspberry Pi 5 on the Geekworm X1206, with their X1001 board and the SSD on 17 mm spacers on top. Board and hole places from Geekworm's file; four 21700 cells underneath
+  sketch cell_holder_plan on xy(19) { outline = rect(80, 85, center: [-104.5, 73]) }
+  cell_holder = extrude(cell_holder_plan, 9.9)
+  color cell_holder.sides "#c9a227"
+  color cell_holder.start "#c9a227"
+  color cell_holder.end "#c9a227"
+  sketch cells_plan on yz(-139.9) {
+    c0 = circle(d: 21.2, center: [41.1, 14.65])
+    c1 = circle(d: 21.2, center: [62.33, 14.65])
+    c2 = circle(d: 21.2, center: [83.56, 14.65])
+    c3 = circle(d: 21.2, center: [104.8, 14.65])
+  }
+  cells = extrude(cells_plan, 70.8)
+  // Two DS18B20 temperature sensors in the dips between the cells, on their open side, held with polyimide tape
+  sketch temp_sensors_plan on yz(-107) {
+    s0 = circle(d: 4.6, center: [51.72, 6.95])
+    s1 = circle(d: 4.6, center: [94.17, 6.95])
+  }
+  temp_sensors = extrude(temp_sensors_plan, 5)
+  // Heat switch in the 12 V lead, its metal cap against a cell, held with aluminum tape. Cantherm CS704525Y: opens at 45 C, 16.2 mm across, 12.3 mm deep, terminals out to the sides
+  sketch heat_switch_plan on xy(-8.4) { outline = circle(d: 16.2, center: [-79, 104.8]) }
+  heat_switch = extrude(heat_switch_plan, 12.3)
+  sketch heat_switch_tabs_plan on xy(-7) { outline = rect(34, 6.3, center: [-79, 104.8]) }
+  heat_switch_tabs = extrude(heat_switch_tabs_plan, 0.8)
+  color heat_switch_tabs.sides "#b8bcc2"
+  color heat_switch_tabs.start "#b8bcc2"
+  color heat_switch_tabs.end "#b8bcc2"
+  color heat_switch.sides "#1b1b1b"
+  color heat_switch.start "#1b1b1b"
+  color heat_switch.end "#1b1b1b"
+  color cells.sides "#d9534f"
+  color cells.start "#d9534f"
+  color cells.end "#d9534f"
+  color temp_sensors.sides "#1b1b1b"
+  color temp_sensors.start "#1b1b1b"
+  color temp_sensors.end "#1b1b1b"
+  sketch ups_board_plan on xy(29) { outline = rect(108, 85, center: [-104.5, 73]) }
+  ups_board = extrude(ups_board_plan, 1.6)
+  color ups_board.sides "#d9534f"
+  color ups_board.start "#d9534f"
+  color ups_board.end "#d9534f"
+  sketch pi_board_plan on xy(35) { outline = rect(56, 85, center: [-130.5, 73]) }
+  pi_board = extrude(pi_board_plan, 1.5)
+  color pi_board.sides "#d9534f"
+  color pi_board.start "#d9534f"
+  color pi_board.end "#d9534f"
+  sketch pi_usb2_plan on xy(36.5) { outline = rect(14.6, 17, center: [-111.5, 36.1]) }
+  pi_usb2 = extrude(pi_usb2_plan, 16.5)
+  color pi_usb2.sides "#d9534f"
+  color pi_usb2.start "#d9534f"
+  color pi_usb2.end "#d9534f"
+  sketch pi_usb3_plan on xy(36.5) { outline = rect(14.5, 17, center: [-129.4, 36.1]) }
+  pi_usb3 = extrude(pi_usb3_plan, 16.5)
+  color pi_usb3.sides "#d9534f"
+  color pi_usb3.start "#d9534f"
+  color pi_usb3.end "#d9534f"
+  sketch pi_ethernet_plan on xy(37) { outline = rect(16, 21.2, center: [-148.3, 38.1]) }
+  pi_ethernet = extrude(pi_ethernet_plan, 13.4)
+  color pi_ethernet.sides "#d9534f"
+  color pi_ethernet.start "#d9534f"
+  color pi_ethernet.end "#d9534f"
+  sketch nvme_board_plan on xy(53.5) { outline = rect(56, 87.2, center: [-130.5, 71.9]) }
+  nvme_board = extrude(nvme_board_plan, 6.1)
+  color nvme_board.sides "#d9534f"
+  color nvme_board.start "#d9534f"
+  color nvme_board.end "#d9534f"
+  // The clock's coin cell, held by its own sticky pad
+  sketch rtc_battery_plan on xy(39.9) { outline = rect(20.2, 3.3, center: [-88, 125.3]) }
+  rtc_battery = extrude(rtc_battery_plan, 20.2)
+  color rtc_battery.sides "#d9534f"
+  color rtc_battery.start "#d9534f"
+  color rtc_battery.end "#d9534f"
+  // Keyboard: Redragon K617 Fizz, 11.5 x 3.9 x 1.4 in from the maker. Its USB-C socket is on the left end. 8 mm under the closed screens
+  sketch keyboard_plan on xy(61) { outline = rect(292, 99, center: [0, -74.5]) }
+  keyboard = extrude(keyboard_plan, 36)
+  color keyboard.sides "#8a6fd1"
+  color keyboard.start "#8a6fd1"
+  color keyboard.end "#8a6fd1"
+  // Soft foam strips in the gaps at the keyboard's two ends. They keep the fans' air under the keyboard when the lid is open, and hide the cables. Cut to fit the real keyboard
+  sketch foam_left_plan on xy(84) { outline = rect(15.8, 102.4, center: [-154, -75.4]) }
+  foam_left = extrude(foam_left_plan, 10)
+  color foam_left.sides "#2b2d30"
+  color foam_left.start "#2b2d30"
+  color foam_left.end "#2b2d30"
+  sketch foam_right_plan on xy(84) { outline = rect(15.8, 102.4, center: [154, -75.4]) }
+  foam_right = extrude(foam_right_plan, 10)
+  color foam_right.sides "#2b2d30"
+  color foam_right.start "#2b2d30"
+  color foam_right.end "#2b2d30"
+  // Sticker antenna for the LoRa radio, 915 MHz, on the inside of the front wall; upright when the deck is worn. Molex 105262, 79 x 10 mm
+  sketch lora_antenna_plan on xy(-55) { outline = rect(79, 0.3, center: [-111.5, -126.8]) }
+  lora_antenna = extrude(lora_antenna_plan, 10)
+  color lora_antenna.sides "#3a7bd5"
+  color lora_antenna.start "#3a7bd5"
+  color lora_antenna.end "#3a7bd5"
+  // 1090 MHz strip antenna, 170 x 20 x 2 mm
+  sketch adsb_strip_plan on xy(78.1) { outline = rect(170, 20, center: [-58, 103]) }
+  adsb_strip = extrude(adsb_strip_plan, 2)
+  color adsb_strip.sides "#3a7bd5"
+  color adsb_strip.start "#3a7bd5"
+  color adsb_strip.end "#3a7bd5"
+
+  frame origin_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "Antenna strip clip" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  sketch plan on xy { outline = rect(200, 26.4, corner: 3) }
+  body = extrude(plan, 5.3)
+  sketch channel_plan on xy(5.3) { outline = rect(210, 20.4) }
+  channel = cut(channel_plan, depth: 2.3)
+  // Room for the strip's antenna plug at this end.
+  sketch plug_plan on xy(5.3) { outline = rect(17.5, 10.5, center: [92.75, 0]) }
+  plug_room = cut(plug_plan)
+  // Six small tabs reach 1 mm over the strip.
+  sketch tab_plan on xy(5.3) {
+    t00 = rect(12, 4, center: [-60, -11.2])
+    t01 = rect(12, 4, center: [-60, 11.2])
+    t10 = rect(12, 4, center: [0, -11.2])
+    t11 = rect(12, 4, center: [0, 11.2])
+    t20 = rect(12, 4, center: [60, -11.2])
+    t21 = rect(12, 4, center: [60, 11.2])
+  }
+  tabs = extrude(tab_plan, 1.2)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-94.2, 0], [94.2, -8.8], [94.2, 8.8]], d: 3.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

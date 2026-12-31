@@ -1,0 +1,31 @@
+partdown 2
+part "Holder: alfa" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 85.3 x 62 x 24 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(91.7, 68.4, corner: 2) }
+  body = extrude(base_plan, 15)
+  sketch pocket_plan on xy(15) {
+    inside = rect(85.7, 62.4)
+    cable_ends = rect(95.7, 50.4)
+    side_ant_a = rect(13.5, 72.4, center: [14, 0])
+    side_ant_a_turned = rect(13.5, 72.4, center: [-14, 0])
+    side_ant_b = rect(13.5, 72.4, center: [14, 0])
+    side_ant_b_turned = rect(13.5, 72.4, center: [-14, 0])
+    outline = inside + cable_ends + side_ant_a + side_ant_a_turned + side_ant_b + side_ant_b_turned
+  }
+  pocket = cut(pocket_plan, depth: 12)
+  // Groove for a 20 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(21, 72.4) }
+  groove = cut(groove_plan, depth: 1.5)
+  sketch window_plan on xy(3) {
+    w0 = rect(17.85, 40.4, center: [-23.93, 0], corner: 3)
+    w1 = rect(17.85, 40.4, center: [23.93, 0], corner: 3)
+  }
+  windows = cut(window_plan, depth: 3)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-39.25, -26.2], [-39.25, 26.2], [39.25, -26.2], [39.25, 26.2]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

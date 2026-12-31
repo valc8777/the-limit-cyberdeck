@@ -1,0 +1,33 @@
+partdown 2
+part "Pi and battery mount" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  sketch plan on xy {
+    outer = rect(111, 104, corner: 4)
+    cells = rect(91, 90, corner: 2)
+    outline = outer - cells
+  }
+  body = extrude(plan, 6)
+  sketch posts_plan on xy(6) {
+    b0 = circle(d: 9, center: [-50.5, 39])
+    b1 = circle(d: 9, center: [-50.5, -19])
+    b2 = circle(d: 9, center: [50.5, 39])
+    b3 = circle(d: 9, center: [50.5, -19])
+  }
+  posts = extrude(posts_plan, 20)
+  // Gussets, because the posts are tall and thin.
+  sketch rib_plan on xy(6) {
+    r0 = rect(3, 16, center: [-50.5, 31])
+    r1 = rect(3, 16, center: [-50.5, -11])
+    r2 = rect(3, 16, center: [50.5, 31])
+    r3 = rect(3, 16, center: [50.5, -11])
+  }
+  ribs = extrude(rib_plan, 12)
+  frame post_top = place(origin: [0, 0, 26], z: [0, 0, 1], x: [1, 0, 0])
+  board_screws = hole(post_top, at: [[-50.5, 39], [-50.5, -19], [50.5, 39], [50.5, -19]], d: 2.1, depth: 8)
+  frame base_top = place(origin: [0, 0, 6], z: [0, 0, 1], x: [1, 0, 0])
+  deck_screws = hole(base_top, at: [[-50.5, -47], [-50.5, 47], [50.5, -47], [50.5, 47]], d: 3.4, counterbore_d: 6.5, counterbore_depth: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,43 @@
+partdown 2
+part "Harness cover / ground stand" {
+  material "PETG"
+  made by print
+
+  // Tray, not a flat plate: shown here in its transit position (main.asm joins it to lid.cover_transit_frame), clipped flat against the lid near the hinge, out of the way while worn. In the field, once the deck is off the harness, it unclips and clips over the harness side instead (shell.cover_deployed_frame, the //off alternate joint below) so the harness is covered and the deck can sit flat on the ground. The rim is 67 mm deep so the whole harness packs inside: back panel 5 mm, then the lumbar pad beside the folded shoulder straps, then the two hip wings along the middle, thick ends together. 64.7 mm by calculation, 2.3 mm spare; it does not fit with the wings against one side (custom_parts/pack.py). The cap becomes the flat bottom.
+  sketch rim_outer_plan on xy(0) { outline = rect(330, 260) }
+  rim_outer = extrude(rim_outer_plan, 67)
+  sketch rim_inner_plan on xy(67) {
+    inside = rect(324, 254)
+    post_a = rect(16, 16, center: [155, 120])
+    post_b = rect(16, 16, center: [-155, 120])
+    post_c = rect(16, 16, center: [155, -120])
+    post_d = rect(16, 16, center: [-155, -120])
+    outline = inside - post_a - post_b - post_c - post_d
+  }
+  rim = cut(rim_inner_plan, depth: 67)
+  sketch cap_plan on xy(67) { outline = rect(330, 260) }
+  cap = extrude(cap_plan, 3)
+
+  // Four magnets, level with the posts' ends. They used to stick out and fill the pockets they were meant to meet.
+  sketch magnets_plan on xy(1.6) {
+    mag_a = circle(d: 10.1, center: [-155, 120])
+    mag_b = circle(d: 10.1, center: [155, 120])
+    mag_c = circle(d: 10.1, center: [-155, -120])
+    mag_d = circle(d: 10.1, center: [155, -120])
+  }
+  magnets = cut(magnets_plan, depth: 1.6)
+  // Room for the hinge leaves on top of the lid. 3.5 mm deep, for 1.5 mm leaves and their screw heads
+  sketch hinge_room_plan on xy(3.5) {
+    a = rect(53, 5, center: [-120, 129])
+    b = rect(53, 5, center: [120, 129])
+  }
+  hinge_room = cut(hinge_room_plan, depth: 3.5)
+
+  // Contact-face frame: native +Z points away from whatever it's clipped to (back pad or lid), so the rim extrudes outward (clearing the harness bulk when deployed) and the magnet bosses poke into the seats on the other side.
+  frame origin_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  color rim.walls "#8a8f98"
+  color cap.top "#8a8f98"
+  color cap.sides "#8a8f98"
+  color cap.bottom "#8a8f98"
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "Holder: trackpad" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 86 x 75 x 13 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(92.4, 81.4, corner: 2) }
+  body = extrude(base_plan, 16)
+  sketch pocket_plan on xy(16) {
+    inside = rect(86.4, 75.4)
+    cable_ends = rect(96.4, 63.4)
+    outline = inside + cable_ends
+  }
+  pocket = cut(pocket_plan, depth: 13)
+  // Groove for a 20 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(21, 85.4) }
+  groove = cut(groove_plan, depth: 1.5)
+  sketch window_plan on xy(3) {
+    w0 = rect(18.2, 53.4, center: [-24.1, 0], corner: 3)
+    w1 = rect(18.2, 53.4, center: [24.1, 0], corner: 3)
+  }
+  windows = cut(window_plan, depth: 3)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-39.6, -32.7], [-39.6, 32.7], [39.6, -32.7], [39.6, 32.7]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

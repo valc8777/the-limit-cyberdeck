@@ -1,0 +1,15 @@
+partdown 2
+part "Lid cord eye" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  sketch plan on xy { outline = rect(16, 10, center: [4, 0], corner: 2) }
+  body = extrude(plan, 9)
+  // The cord goes through here, across the part, and is tied off.
+  sketch eye_plan on xz(5.0) { outline = circle(d: 3.2, center: [8.4, 5.4]) }
+  eye = cut(eye_plan, depth: 10)
+  frame wall_side = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  insert = hole(wall_side, at: [[0, 0]], d: 4.0, depth: 6.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

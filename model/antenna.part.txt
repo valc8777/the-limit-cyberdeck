@@ -1,0 +1,9 @@
+partdown 2
+part "Alfa AWUS036ACM antenna" {
+  material "ABS + brass" (density: 0.0012 g/mm3)
+  // Rod along native Z (length 150 mm, 8 x 8 mm cross-section), pivoting about native X at its base (z: 0). Reused for both antennas (ant_a, ant_b in main.asm).
+  sketch rod_plan on xy(0) { outline = rect(8, 8, center: [0, 0]) }
+  rod = extrude(rod_plan, 150)
+  color rod "#3a7bd5"
+  frame hinge = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

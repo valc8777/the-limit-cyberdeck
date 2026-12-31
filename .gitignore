@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Made by the scripts and the CAD tool from the other files
+model/*.mesh.txt
+custom_parts/output/
+custom_parts/route_search

@@ -1,0 +1,14 @@
+partdown 2
+part "Lid side plate" {
+  material "304"
+  made by laser then drill
+  color "#c2c7cf"
+
+  // Hinge holes 36.8 mm apart, scaled from a photo: mark them through the real hinge. Tap them M4 (drill 3.3)
+  sketch plan on xy { outline = rect(50, 10, corner: 2) + rect(20, 201, center: [20, -103.5], corner: 2) + rect(16, 46, center: [18, -221], corner: 2) }
+  body = extrude(plan, 2.5)
+  frame lid_side = place(origin: [0, 0, 2.5], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(lid_side, at: [[-18.4, 0.5], [18.4, 0.5]], d: 3.3)
+  arm_screws = hole(lid_side, at: [[22, -80], [22, -152], [18, -192], [18, -234]], d: 3.4)
+  frame seat = place(origin: [0, 0, 2.5], z: [0, 0, 1], x: [1, 0, 0])
+}

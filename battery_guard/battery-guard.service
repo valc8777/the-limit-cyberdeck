@@ -1,0 +1,14 @@
+[Unit]
+Description=Cyberdeck battery guard (charging temperature and low-battery shutdown)
+After=local-fs.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/python3 /opt/battery_guard/battery_guard.py
+Restart=always
+RestartSec=5
+WatchdogSec=60
+
+[Install]
+WantedBy=multi-user.target

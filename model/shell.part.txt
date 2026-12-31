@@ -1,0 +1,415 @@
+partdown 2
+part "Backpack deck shell" {
+  material "PETG"
+  made by print
+
+  // The deck's outer enclosure only (walls, floor, lid-tier walls, back pad, all vents/ports): split out from the old single deck.part so the shell can be hidden in the Parts list to inspect the internals, which live in interior.part, joined to this one in main.asm.
+  // rough: outer shell 330 x 260 mm from the plan; 3 mm walls, 75 mm tall outside
+  param wall: length = 3 in 2..5 "Wall thickness"
+
+  // Only the walls' own rim at this height: the full plate that used to be here split the inside in two, and was removed so the inside is one open space.
+  sketch base_plan on xy {
+    outer = rect(330, 260)
+    inner = rect(330 - 2 * wall, 260 - 2 * wall)
+    outline = outer - inner
+  }
+  base = extrude(base_plan, 3)
+
+  sketch front_wall_plan on xy(3) { outline = rect(330, wall, center: [0, 128.5]) }
+  front_wall = extrude(front_wall_plan, 69)
+
+  sketch back_wall_plan on xy(3) { outline = rect(330, wall, center: [0, -128.5]) }
+  back_wall = extrude(back_wall_plan, 69)
+
+  sketch left_wall_plan on xy(3) { outline = rect(wall, 254, center: [-163.5, 0]) }
+  left_wall = extrude(left_wall_plan, 69)
+
+  sketch right_wall_plan on xy(3) { outline = rect(wall, 254, center: [163.5, 0]) }
+  right_wall = extrude(right_wall_plan, 69)
+  // Lower tiers (z -72 to 0, between the back plate and the base): these had no side walls, so the parts there showed from every side. Written before the vents, so the lower vent slots cut through them.
+  sketch low_front_plan on xy(-72) { outline = rect(330, wall, center: [0, 128.5]) }
+  low_front = extrude(low_front_plan, 72)
+  sketch low_back_plan on xy(-72) { outline = rect(330, wall, center: [0, -128.5]) }
+  low_back = extrude(low_back_plan, 72)
+  sketch low_left_plan on xy(-72) { outline = rect(wall, 254, center: [-163.5, 0]) }
+  low_left = extrude(low_left_plan, 72)
+  sketch low_right_plan on xy(-72) { outline = rect(wall, 254, center: [163.5, 0]) }
+  low_right = extrude(low_right_plan, 72)
+
+
+
+
+
+
+
+
+
+
+
+
+  // Rim joining the main walls to the keyboard-tier walls. No floor here, so nothing divides the inside under the keyboard.
+  sketch kb_rim_plan on xy(72) {
+    outer = rect(330, 260)
+    inner = rect(330 - 2 * wall, 260 - 2 * wall)
+    outline = outer - inner
+  }
+  kb_rim = extrude(kb_rim_plan, 3)
+
+  // Stacked tier above the keyboard deck: 45 mm walls, so the keyboard (40 mm) fits. Deck is the old lid at z 72-75.
+  sketch t4_front_plan on xy(75) { outline = rect(330, wall, center: [0, 128.5]) }
+  t4_front = extrude(t4_front_plan, 45)
+
+  sketch t4_back_plan on xy(75) { outline = rect(330, wall, center: [0, -128.5]) }
+  t4_back = extrude(t4_back_plan, 45)
+
+  sketch t4_left_plan on xy(75) { outline = rect(wall, 254, center: [-163.5, 0]) }
+  t4_left = extrude(t4_left_plan, 45)
+
+  sketch t4_right_plan on xy(75) { outline = rect(wall, 254, center: [163.5, 0]) }
+  t4_right = extrude(t4_right_plan, 45)
+
+
+
+  // Eight rails, 8 wide and 1.5 proud. The lower frame stops against their bottom ends, the main frame slides along them, and the keyboard frame rests on their tops. They also stiffen the walls.
+  sketch rails_plan on xy(-30) {
+    front0 = rect(8, 2.5, center: [-110, 126.75])
+    front1 = rect(8, 2.5, center: [110, 126.75])
+    left0 = rect(2.5, 8, center: [-161.75, 0])
+    left1 = rect(2.5, 8, center: [-161.75, 90])
+    right0 = rect(2.5, 8, center: [161.75, -90])
+    right1 = rect(2.5, 8, center: [161.75, 70])
+  }
+  rails = extrude(rails_plan, 102)
+  sketch rails_back_plan on xy(-30) {
+    back0 = rect(8, 2.5, center: [-110, -126.75])
+    back1 = rect(8, 2.5, center: [110, -126.75])
+  }
+  rails_back = extrude(rails_back_plan, 85)
+  // Stops for the main frame.
+  sketch stops_plan on xy(3) {
+    s0 = rect(20, 2.5, center: [-20, 126.75])
+    s1 = rect(20, 2.5, center: [80, -126.75])
+    s2 = rect(20, 2.5, center: [-80, -126.75])
+    s3 = rect(2.5, 12, center: [-161.75, 66])
+    s4 = rect(2.5, 20, center: [161.75, 40])
+  }
+  stops = extrude(stops_plan, 6)
+  // Ledges under the keyboard's far edge.
+  sketch kb_ledge_plan on xy(55) {
+    k0 = rect(40, 9, center: [-100, -123.5])
+    k1 = rect(40, 9, center: [0, -123.5])
+    k2 = rect(40, 9, center: [100, -123.5])
+  }
+  kb_ledge = extrude(kb_ledge_plan, 6)
+  // Opening behind the port panel (port_panel.part), with a boss inside each corner for its screws.
+  sketch panel_open_plan on yz(-162) { outline = rect(100, 34, center: [-60, 40]) }
+  panel_open = cut(panel_open_plan, depth: 4)
+  sketch panel_boss_plan on yz(-162.5) {
+    p0 = rect(9, 9, center: [-115, 25])
+    p1 = rect(9, 9, center: [-115, 55])
+    p2 = rect(9, 9, center: [-5, 25])
+    p3 = rect(9, 9, center: [-5, 55])
+  }
+  panel_bosses = extrude(panel_boss_plan, 6.5)
+  sketch panel_insert_plan on yz(-157.5) {
+    p0 = circle(d: 4, center: [-115, 25])
+    p1 = circle(d: 4, center: [-115, 55])
+    p2 = circle(d: 4, center: [-5, 25])
+    p3 = circle(d: 4, center: [-5, 55])
+  }
+  panel_inserts = cut(panel_insert_plan, depth: 8)
+  // Separate antenna holes for the RTL-SDR (y 52) and the HackRF (y -60), on the wall opposite the Alfa's. They used to share one.
+  sketch radio_ports_plan on yz(166) {
+    rtl_sdr = circle(d: 6.5, center: [52, 45])
+    hackrf = circle(d: 6.5, center: [-60, 45])
+  }
+  radio_ports = cut(radio_ports_plan, depth: 5)
+  // Round grilles and screw holes for the two fan brackets.
+  sketch fan_1_plan on yz(166) {
+    round = circle(d: 36, center: [19, 34.5])
+    b0 = rect(2.5, 40, center: [10, 34.5])
+    b1 = rect(2.5, 40, center: [19, 34.5])
+    b2 = rect(2.5, 40, center: [28, 34.5])
+    outline = round - b0 - b1 - b2
+  }
+  fan_1 = cut(fan_1_plan, depth: 5)
+  sketch fan_1_screws_plan on yz(166) {
+    a = circle(d: 3.4, center: [19, 7.4])
+    b = circle(d: 3.4, center: [19, 61.6])
+  }
+  fan_1_screws = cut(fan_1_screws_plan, depth: 5)
+  sketch fan_2_plan on yz(166) {
+    round = circle(d: 36, center: [101, 34.5])
+    b0 = rect(2.5, 40, center: [92, 34.5])
+    b1 = rect(2.5, 40, center: [101, 34.5])
+    b2 = rect(2.5, 40, center: [110, 34.5])
+    outline = round - b0 - b1 - b2
+  }
+  fan_2 = cut(fan_2_plan, depth: 5)
+  sketch fan_2_screws_plan on yz(166) {
+    a = circle(d: 3.4, center: [101, 7.4])
+    b = circle(d: 3.4, center: [101, 61.6])
+  }
+  fan_2_screws = cut(fan_2_screws_plan, depth: 5)
+  sketch fan_3_plan on yz(166) {
+    round = circle(d: 36, center: [-30, 34.5])
+    b0 = rect(2.5, 40, center: [-39, 34.5])
+    b1 = rect(2.5, 40, center: [-30, 34.5])
+    b2 = rect(2.5, 40, center: [-21, 34.5])
+    outline = round - b0 - b1 - b2
+  }
+  fan_3 = cut(fan_3_plan, depth: 5)
+  sketch fan_3_screws_plan on yz(166) {
+    a = circle(d: 3.4, center: [-30, 7.4])
+    b = circle(d: 3.4, center: [-30, 61.6])
+  }
+  fan_3_screws = cut(fan_3_screws_plan, depth: 5)
+  // Air in: slots cut at 45 degrees, slanting down and outward both flat on a table and worn on the back. Sizes and places in custom_parts/layout.py.
+  frame hinge_a_0_at = place(origin: [-151.4173, 131.7678, 27.4173], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_a_0_plan on hinge_a_0_at { outline = rect(12.08, 2.121) }
+  hinge_a_0 = cut(hinge_a_0_plan, depth: 8.1)
+  frame hinge_a_1_at = place(origin: [-147.5282, 131.7678, 23.5282], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_a_1_plan on hinge_a_1_at { outline = rect(23.08, 2.121) }
+  hinge_a_1 = cut(hinge_a_1_plan, depth: 8.1)
+  frame hinge_a_2_at = place(origin: [-143.5282, 131.7678, 19.7500], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_a_2_plan on hinge_a_2_at { outline = rect(33.77, 2.121) }
+  hinge_a_2 = cut(hinge_a_2_plan, depth: 8.1)
+  frame hinge_a_3_at = place(origin: [-135.7500, 131.7678, 19.7500], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_a_3_plan on hinge_a_3_at { outline = rect(33.77, 2.121) }
+  hinge_a_3 = cut(hinge_a_3_plan, depth: 8.1)
+  frame hinge_a_4_at = place(origin: [-127.9718, 131.7678, 19.7500], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_a_4_plan on hinge_a_4_at { outline = rect(33.77, 2.121) }
+  hinge_a_4 = cut(hinge_a_4_plan, depth: 8.1)
+  frame hinge_a_5_at = place(origin: [-123.9718, 131.7678, 15.9718], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_a_5_plan on hinge_a_5_at { outline = rect(23.08, 2.121) }
+  hinge_a_5 = cut(hinge_a_5_plan, depth: 8.1)
+  frame hinge_a_6_at = place(origin: [-120.0827, 131.7678, 12.0827], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_a_6_plan on hinge_a_6_at { outline = rect(12.08, 2.121) }
+  hinge_a_6 = cut(hinge_a_6_plan, depth: 8.1)
+  frame hinge_b_0_at = place(origin: [-151.4173, 131.7678, 56.4173], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_b_0_plan on hinge_b_0_at { outline = rect(12.08, 2.121) }
+  hinge_b_0 = cut(hinge_b_0_plan, depth: 8.1)
+  frame hinge_b_1_at = place(origin: [-147.5282, 131.7678, 52.5282], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_b_1_plan on hinge_b_1_at { outline = rect(23.08, 2.121) }
+  hinge_b_1 = cut(hinge_b_1_plan, depth: 8.1)
+  frame hinge_b_2_at = place(origin: [-143.5282, 131.7678, 48.7500], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_b_2_plan on hinge_b_2_at { outline = rect(33.77, 2.121) }
+  hinge_b_2 = cut(hinge_b_2_plan, depth: 8.1)
+  frame hinge_b_3_at = place(origin: [-135.7500, 131.7678, 48.7500], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_b_3_plan on hinge_b_3_at { outline = rect(33.77, 2.121) }
+  hinge_b_3 = cut(hinge_b_3_plan, depth: 8.1)
+  frame hinge_b_4_at = place(origin: [-127.9718, 131.7678, 48.7500], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_b_4_plan on hinge_b_4_at { outline = rect(33.77, 2.121) }
+  hinge_b_4 = cut(hinge_b_4_plan, depth: 8.1)
+  frame hinge_b_5_at = place(origin: [-123.9718, 131.7678, 44.9718], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_b_5_plan on hinge_b_5_at { outline = rect(23.08, 2.121) }
+  hinge_b_5 = cut(hinge_b_5_plan, depth: 8.1)
+  frame hinge_b_6_at = place(origin: [-120.0827, 131.7678, 41.0827], z: [0.5000, 0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch hinge_b_6_plan on hinge_b_6_at { outline = rect(12.08, 2.121) }
+  hinge_b_6 = cut(hinge_b_6_plan, depth: 8.1)
+  frame front_a_0_at = place(origin: [-145.5282, -131.7678, 21.5282], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_a_0_plan on front_a_0_at { outline = rect(17.43, 2.121) }
+  front_a_0 = cut(front_a_0_plan, depth: 8.1)
+  frame front_a_1_at = place(origin: [-141.5282, -131.7678, 17.7500], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_a_1_plan on front_a_1_at { outline = rect(28.11, 2.121) }
+  front_a_1 = cut(front_a_1_plan, depth: 8.1)
+  frame front_a_2_at = place(origin: [-133.7500, -131.7678, 17.7500], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_a_2_plan on front_a_2_at { outline = rect(28.11, 2.121) }
+  front_a_2 = cut(front_a_2_plan, depth: 8.1)
+  frame front_a_3_at = place(origin: [-125.9718, -131.7678, 17.7500], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_a_3_plan on front_a_3_at { outline = rect(28.11, 2.121) }
+  front_a_3 = cut(front_a_3_plan, depth: 8.1)
+  frame front_a_4_at = place(origin: [-121.9718, -131.7678, 13.9718], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_a_4_plan on front_a_4_at { outline = rect(17.43, 2.121) }
+  front_a_4 = cut(front_a_4_plan, depth: 8.1)
+  frame front_c_0_at = place(origin: [-94.6673, -131.7678, 21.6673], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_c_0_plan on front_c_0_at { outline = rect(17.03, 2.121) }
+  front_c_0 = cut(front_c_0_plan, depth: 8.1)
+  frame front_c_1_at = place(origin: [-90.7782, -131.7678, 17.7782], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_c_1_plan on front_c_1_at { outline = rect(28.03, 2.121) }
+  front_c_1 = cut(front_c_1_plan, depth: 8.1)
+  frame front_c_2_at = place(origin: [-83.0282, -131.7678, 17.7500], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_c_2_plan on front_c_2_at { outline = rect(28.11, 2.121) }
+  front_c_2 = cut(front_c_2_plan, depth: 8.1)
+  frame front_c_3_at = place(origin: [-75.2500, -131.7678, 17.7500], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_c_3_plan on front_c_3_at { outline = rect(28.11, 2.121) }
+  front_c_3 = cut(front_c_3_plan, depth: 8.1)
+  frame front_c_4_at = place(origin: [-67.4718, -131.7678, 17.7500], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_c_4_plan on front_c_4_at { outline = rect(28.11, 2.121) }
+  front_c_4 = cut(front_c_4_plan, depth: 8.1)
+  frame front_c_5_at = place(origin: [-59.7218, -131.7678, 17.7218], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_c_5_plan on front_c_5_at { outline = rect(28.03, 2.121) }
+  front_c_5 = cut(front_c_5_plan, depth: 8.1)
+  frame front_c_6_at = place(origin: [-55.8327, -131.7678, 13.8327], z: [0.5000, -0.7071, -0.5000], x: [0.7071, 0.0000, 0.7071])
+  sketch front_c_6_plan on front_c_6_at { outline = rect(17.03, 2.121) }
+  front_c_6 = cut(front_c_6_plan, depth: 8.1)
+  // Screw holes for the hinges and the ribbon guides, through the hinge-side wall.
+  sketch hinge_screws_plan on xz(-126.8) {
+    h0 = circle(d: 4.5, center: [-138.4, 113.5])
+    h1 = circle(d: 4.5, center: [-101.6, 113.5])
+    h2 = circle(d: 4.5, center: [101.6, 113.5])
+    h3 = circle(d: 4.5, center: [138.4, 113.5])
+  }
+  hinge_screws = cut(hinge_screws_plan, depth: 3.7)
+  // Countersunk, because a closing strap runs over them.
+  frame hinge_wall_out = place(origin: [0, 130, 0], z: [0, 1, 0], x: [1, 0, 0])
+  guide_screws = hole(hinge_wall_out, at: [[-42, -90], [-7, -90], [7, -90], [42, -90]], d: 3.4, countersink_d: 6.6)
+  // One screw hole a side for the lid cords' eyes.
+  sketch cord_screws_plan on yz(166) { outline = circle(d: 3.4, center: [-32, 112]) }
+  cord_screw_right = cut(cord_screws_plan, depth: 5)
+  sketch cord_screws_left_plan on yz(-162) { outline = circle(d: 3.4, center: [-32, 112]) }
+  cord_screw_left = cut(cord_screws_left_plan, depth: 4)
+  // Screw holes for the two latch magnet blocks.
+  sketch latch_right_plan on yz(166) {
+    m0 = circle(d: 2.8, center: [-108.2, 116.2])
+    m1 = circle(d: 2.8, center: [-99.8, 116.2])
+  }
+  latch_right = cut(latch_right_plan, depth: 5)
+  sketch latch_left_plan on yz(-162) {
+    m0 = circle(d: 2.8, center: [-108.2, 116.2])
+    m1 = circle(d: 2.8, center: [-99.8, 116.2])
+  }
+  latch_left = cut(latch_left_plan, depth: 4)
+  // Screw holes: M4 for the back plate, M3 for the three frames.
+  sketch plate_screws_front_plan on xz(-126.8) {
+    h0 = circle(d: 4.5, center: [-100, -66])
+    h1 = circle(d: 4.5, center: [0, -66])
+    h2 = circle(d: 4.5, center: [100, -66])
+  }
+  plate_screws_front = cut(plate_screws_front_plan, depth: 3.7)
+  sketch plate_screws_back_plan on xz(130.5) {
+    h0 = circle(d: 4.5, center: [-100, -66])
+    h1 = circle(d: 4.5, center: [0, -66])
+    h2 = circle(d: 4.5, center: [100, -66])
+  }
+  plate_screws_back = cut(plate_screws_back_plan, depth: 3.7)
+  sketch plate_screws_left_plan on yz(-161.8) {
+    h0 = circle(d: 4.5, center: [-100, -66])
+    h1 = circle(d: 4.5, center: [100, -66])
+  }
+  plate_screws_left = cut(plate_screws_left_plan, depth: 3.7)
+  sketch plate_screws_right_plan on yz(165.5) {
+    h0 = circle(d: 4.5, center: [-100, -66])
+    h1 = circle(d: 4.5, center: [100, -66])
+  }
+  plate_screws_right = cut(plate_screws_right_plan, depth: 3.7)
+  sketch lower_screws_front_plan on xz(-126.8) {
+    h0 = circle(d: 3.4, center: [-130, -37.5])
+    h1 = circle(d: 3.4, center: [130, -37.5])
+  }
+  lower_screws_front = cut(lower_screws_front_plan, depth: 3.7)
+  sketch lower_screws_back_plan on xz(130.5) {
+    h0 = circle(d: 3.4, center: [-130, -37.5])
+    h1 = circle(d: 3.4, center: [130, -37.5])
+  }
+  lower_screws_back = cut(lower_screws_back_plan, depth: 3.7)
+  sketch lower_screws_left_plan on yz(-161.8) {
+    h0 = circle(d: 3.4, center: [100, -37.5])
+  }
+  lower_screws_left = cut(lower_screws_left_plan, depth: 3.7)
+  sketch lower_screws_right_plan on yz(165.5) {
+    h0 = circle(d: 3.4, center: [0, -37.5])
+  }
+  lower_screws_right = cut(lower_screws_right_plan, depth: 3.7)
+  sketch main_screws_front_plan on xz(-126.8) {
+    h0 = circle(d: 3.4, center: [-80, -4.5])
+    h1 = circle(d: 3.4, center: [80, -4.5])
+  }
+  main_screws_front = cut(main_screws_front_plan, depth: 3.7)
+  sketch main_screws_back_plan on xz(130.5) {
+    h0 = circle(d: 3.4, center: [-80, -4.5])
+    h1 = circle(d: 3.4, center: [80, -4.5])
+  }
+  main_screws_back = cut(main_screws_back_plan, depth: 3.7)
+  sketch main_screws_left_plan on yz(-161.8) {
+    h0 = circle(d: 3.4, center: [20, -4.5])
+  }
+  main_screws_left = cut(main_screws_left_plan, depth: 3.7)
+  sketch main_screws_right_plan on yz(165.5) {
+    h0 = circle(d: 3.4, center: [100, -4.5])
+  }
+  main_screws_right = cut(main_screws_right_plan, depth: 3.7)
+  sketch keys_screws_front_plan on xz(-126.8) {
+    h0 = circle(d: 3.4, center: [-60, 67])
+    h1 = circle(d: 3.4, center: [60, 67])
+  }
+  keys_screws_front = cut(keys_screws_front_plan, depth: 3.7)
+  sketch keys_screws_left_plan on yz(-161.8) {
+    h0 = circle(d: 3.4, center: [20, 67])
+    h1 = circle(d: 3.4, center: [110, 67])
+  }
+  keys_screws_left = cut(keys_screws_left_plan, depth: 3.7)
+  sketch keys_screws_right_plan on yz(165.5) {
+    h0 = circle(d: 3.4, center: [32, 67])
+    h1 = circle(d: 3.4, center: [88, 67])
+  }
+  keys_screws_right = cut(keys_screws_right_plan, depth: 3.7)
+  // Frame at the back pad's outer face, for the cover's deployed (ground-stand) placement in main.asm.
+  frame cover_deployed_frame = place(origin: [0, 0, -80], z: [0, 0, -1], x: [1, 0, 0])
+  // The cover's transit placement: on the stationary shell, not the lid, so it doesn't move if the lid is opened while the cover is still clipped on. Centered over the lid-tier footprint (x 0, y 0) at z 123, the same height as the lid's own outer face when closed, matching cover_transit_seats cut into lid.part at the same x/y. Previously off to one corner (x -140, y 110) on the lid itself -- too far right and too high, and tied to the lid's own hinge frame.
+  frame cover_transit_frame = place(origin: [0, 0, 123], z: [0, 0, 1], x: [1, 0, 0])
+
+  // Real component mount frames: these live on the shell (walls/lid-tier) since that's what the real parts physically attach to in main.asm. The matching placeholder blocks for these same components live in interior.part and are still shown; the frames themselves aren't visible bodies, so splitting shell/interior doesn't affect them.
+  // Position marker left from an earlier layout. The Raspberry Pi Pico 2 H shape isn't included here.
+  frame pico2_frame = place(origin: [28.35, 101.5, -24], z: [0, 0, 1], x: [0, 1, 0])
+  // Three fans on the inside of the right wall (the lower end when worn), behind their grilles, each held by fan_bracket.part. They blow out: the side with the struts and the name faces the wall.
+  frame fan_1_frame = place(origin: [162, 19, 34.5], z: [-1, 0, 0], x: [0, 0, -1])
+  frame fan_2_frame = place(origin: [162, 101, 34.5], z: [-1, 0, 0], x: [0, 0, -1])
+  frame fan_3_frame = place(origin: [162, -30, 34.5], z: [-1, 0, 0], x: [0, 0, -1])
+  // Position marker left from an earlier layout. No Tigard case or board shape is included here.
+  frame tigard_frame = place(origin: [-40, 59.5, 75.5], z: [0, 0, 1], x: [1, 0, 0])
+  // Alfa AWUS036ACM external antennas, hinged (see antenna.part + the ant_a_j/ant_b_j joints in main.asm): 0 deg points straight out (deployed in the field, deck off the harness), folding in toward 90 deg for transit (the default), flush along the left wall. Pivots sit outboard of the wall's own outer face (-165) at x -171, lined up with the two SMA port cutouts (sma_ports, at this wall's y 40/50, z 40) instead of floating inside the wall as the first pass did. Staggered 10 mm in z (35/45) so the two rods, which flare wider than their pivot spacing once rotated (their square cross-sections), clear each other through the full swing.
+  frame ant_a_hinge_deck = place(origin: [-173, -16, 32], z: [0, 0, -1], x: [-1, 0, 0])
+  frame ant_b_hinge_deck = place(origin: [-173, -16, 48], z: [0, 0, -1], x: [-1, 0, 0])
+
+  // Hinge seat on the deck's back wall, matching the lid's hinge. rough
+  frame lid_hinge_deck = place(origin: [0, 133.2, 126.2], z: [-1, 0, 0], x: [0, 0, 1])
+  // Deck's own origin, for the assembly to place/rotate the whole part against (deck_rot in main.asm).
+  frame deck_origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  // Colors (top faces)
+  color front_wall.top "#8a8f98"  // Structure
+  color back_wall.top "#8a8f98"  // Structure
+  color left_wall.top "#8a8f98"  // Structure
+  color right_wall.top "#8a8f98"  // Structure
+  color t4_front.top "#8a8f98"  // Structure
+  color t4_back.top "#8a8f98"  // Structure
+  color t4_left.top "#8a8f98"  // Structure
+  color t4_right.top "#8a8f98"  // Structure
+  color base.sides "#8a8f98"
+  color front_wall.sides "#8a8f98"
+  color front_wall.bottom "#8a8f98"
+  color back_wall.sides "#8a8f98"
+  color back_wall.bottom "#8a8f98"
+  color left_wall.sides "#8a8f98"
+  color left_wall.bottom "#8a8f98"
+  color right_wall.sides "#8a8f98"
+  color right_wall.bottom "#8a8f98"
+  color t4_front.sides "#8a8f98"
+  color t4_front.bottom "#8a8f98"
+  color t4_back.sides "#8a8f98"
+  color t4_back.bottom "#8a8f98"
+  color t4_left.sides "#8a8f98"
+  color t4_left.bottom "#8a8f98"
+  color t4_right.sides "#8a8f98"
+  color t4_right.bottom "#8a8f98"
+  color kb_rim.sides "#8a8f98"
+  color low_front.sides "#8a8f98"
+  color low_back.sides "#8a8f98"
+  color low_left.sides "#8a8f98"
+  color low_right.sides "#8a8f98"
+  color panel_bosses.sides "#8a8f98"
+  color panel_bosses.end "#8a8f98"
+  color rails.sides "#8a8f98"
+  color rails.start "#8a8f98"
+  color rails.end "#8a8f98"
+  color rails_back.sides "#8a8f98"
+  color rails_back.start "#8a8f98"
+  color rails_back.end "#8a8f98"
+  color stops.sides "#8a8f98"
+  color stops.start "#8a8f98"
+  color stops.end "#8a8f98"
+  color kb_ledge.sides "#8a8f98"
+  color kb_ledge.start "#8a8f98"
+  color kb_ledge.end "#8a8f98"
+}

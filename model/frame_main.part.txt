@@ -1,0 +1,229 @@
+partdown 2
+part "Main slide-out frame" {
+  material "PETG"
+  made by print
+
+  // Open grid the parts are fixed to; slides out of the back once the back plate and lower frames are off. Notched to slide along the shell's eight rails, up to the four stops. Held by six M3 screws through the side walls into heat-set inserts. Bar positions chosen so each part rests on at least two bars or the rim (parts under 45 mm: one). rough: loads not calculated.
+  sketch grid_plan on xy(0) {
+    outer = rect(323, 253)
+    window = rect(307, 237)
+    bar0 = rect(6, 251, center: [-97, 0])
+    bar1 = rect(6, 251, center: [-57, 0])
+    bar2 = rect(6, 251, center: [-37, 0])
+    bar3 = rect(6, 251, center: [19, 0])
+    bar4 = rect(6, 251, center: [87, 0])
+    arm0 = rect(20.9, 8, center: [147.1, -115.5])
+    arm1 = rect(20.9, 8, center: [147.1, -45.1])
+    arm2 = rect(16, 8, center: [11, -66.4])
+    arm3 = rect(1.4, 8, center: [-37.7, -66.4])
+    arm4 = rect(16, 8, center: [11, 64.8])
+    arm5 = rect(1.4, 8, center: [-37.7, 64.8])
+    arm6 = rect(12.8, 8, center: [-103.4, -118])
+    arm7 = rect(12.8, 8, center: [-103.4, -39.55])
+    arm8 = rect(16.9, 8, center: [-149.1, -80])
+    arm9 = rect(16.9, 8, center: [-149.1, 0.2])
+    arm10 = rect(28.9, 8, center: [143.1, -19.2])
+    arm11 = rect(28.9, 8, center: [143.1, 72])
+    arm12 = rect(27, 8, center: [73.5, -10.1])
+    arm13 = rect(27, 8, center: [73.5, 48.1])
+    arm14 = rect(21.3, 8, center: [29.65, 90.4])
+    arm15 = rect(16.5, 8, center: [95.25, 90.4])
+    arm16 = rect(16.4, 8, center: [-28.8, -106.3])
+    arm17 = rect(13.4, 8, center: [12.3, -106.3])
+    arm18 = rect(1.8, 8, center: [18.1, 80.1])
+    arm19 = rect(1.8, 8, center: [18.1, 111.3])
+    arm20 = rect(9, 8, center: [-101.5, 4.5])
+    arm21 = rect(2.2, 8, center: [-55.9, 4.5])
+    arm22 = rect(2.65, 8, center: [-38.33, 103.8])
+    arm23 = rect(15.85, 8, center: [-29.07, 103.8])
+    arm24 = rect(6.7, 8, center: [22.35, -28.7])
+    arm25 = rect(6.7, 8, center: [22.35, -15.5])
+    arm26 = rect(9, 8, center: [91.5, 26.9])
+    arm27 = rect(9, 8, center: [91.5, 54.1])
+    arm28 = rect(3, 8, center: [-55.5, 26])
+    boss0 = circle(d: 9, center: [19.4, -115.5])
+    boss1 = circle(d: 9, center: [19.4, -45.1])
+    boss2 = circle(d: 9, center: [136.6, -115.5])
+    boss3 = circle(d: 9, center: [136.6, -45.1])
+    boss4 = circle(d: 9, center: [3, -66.4])
+    boss5 = circle(d: 9, center: [-38.4, -66.4])
+    boss6 = circle(d: 9, center: [3, 64.8])
+    boss7 = circle(d: 9, center: [-38.4, 64.8])
+    boss8 = circle(d: 9, center: [-57.4, -118])
+    boss9 = circle(d: 9, center: [-109.8, -118])
+    boss10 = circle(d: 9, center: [-57.4, -39.55])
+    boss11 = circle(d: 9, center: [-109.8, -39.55])
+    boss12 = circle(d: 9, center: [-140.6, -80])
+    boss13 = circle(d: 9, center: [-140.6, 0.2])
+    boss14 = circle(d: 9, center: [128.6, -19.2])
+    boss15 = circle(d: 9, center: [128.6, 72])
+    boss16 = circle(d: 9, center: [60, -10.1])
+    boss17 = circle(d: 9, center: [60, 48.1])
+    boss18 = circle(d: 9, center: [40.3, 90.4])
+    boss19 = circle(d: 9, center: [103.5, 90.4])
+    boss20 = circle(d: 9, center: [-20.6, -106.3])
+    boss21 = circle(d: 9, center: [5.6, -106.3])
+    boss22 = circle(d: 9, center: [17.2, 80.1])
+    boss23 = circle(d: 9, center: [17.2, 111.3])
+    boss24 = circle(d: 9, center: [-106, 4.5])
+    boss25 = circle(d: 9, center: [-54.8, 4.5])
+    boss26 = circle(d: 9, center: [-39.65, 103.8])
+    boss27 = circle(d: 9, center: [-21.15, 103.8])
+    boss28 = circle(d: 9, center: [25.7, -28.7])
+    boss29 = circle(d: 9, center: [25.7, -15.5])
+    boss30 = circle(d: 9, center: [96, 26.9])
+    boss31 = circle(d: 9, center: [96, 54.1])
+    boss32 = circle(d: 9, center: [-155, 26])
+    boss33 = circle(d: 9, center: [-155, 120])
+    boss34 = circle(d: 9, center: [-54, 26])
+    boss35 = circle(d: 9, center: [-54, 120])
+    notch_front0 = rect(10, 3.5, center: [-110, 126.25])
+    notch_front1 = rect(10, 3.5, center: [110, 126.25])
+    notch_back0 = rect(10, 3.5, center: [-110, -126.25])
+    notch_back1 = rect(10, 3.5, center: [110, -126.25])
+    notch_left0 = rect(3.5, 10, center: [-161.25, 0])
+    notch_left1 = rect(3.5, 10, center: [-161.25, 90])
+    notch_right0 = rect(3.5, 10, center: [161.25, -90])
+    notch_right1 = rect(3.5, 10, center: [161.25, 70])
+    set0 = bar0 + bar1 + bar2 + bar3 + bar4 + arm0 + arm1 + arm2 + arm3 + arm4
+    set1 = arm5 + arm6 + arm7 + arm8 + arm9 + arm10 + arm11 + arm12 + arm13 + arm14
+    set2 = arm15 + arm16 + arm17 + arm18 + arm19 + arm20 + arm21 + arm22 + arm23 + arm24
+    set3 = arm25 + arm26 + arm27 + arm28 + boss0 + boss1 + boss2 + boss3 + boss4 + boss5
+    set4 = boss6 + boss7 + boss8 + boss9 + boss10 + boss11 + boss12 + boss13 + boss14 + boss15
+    set5 = boss16 + boss17 + boss18 + boss19 + boss20 + boss21 + boss22 + boss23 + boss24 + boss25
+    set6 = boss26 + boss27 + boss28 + boss29 + boss30 + boss31 + boss32 + boss33 + boss34 + boss35
+    outline = ((outer - window) + set0 + set1 + set2 + set3 + set4 + set5 + set6) - notch_front0 - notch_front1 - notch_back0 - notch_back1 - notch_left0 - notch_left1 - notch_right0 - notch_right1
+  }
+  grid = extrude(grid_plan, 3)
+  sketch ribs_plan on xy(-6) {
+    outer = rect(323, 253)
+    window = rect(307, 237)
+    bar0 = rect(6, 251, center: [-97, 0])
+    bar1 = rect(6, 251, center: [-57, 0])
+    bar2 = rect(6, 251, center: [-37, 0])
+    bar3 = rect(6, 251, center: [19, 0])
+    bar4 = rect(6, 251, center: [87, 0])
+    arm0 = rect(20.9, 8, center: [147.1, -115.5])
+    arm1 = rect(20.9, 8, center: [147.1, -45.1])
+    arm2 = rect(16, 8, center: [11, -66.4])
+    arm3 = rect(1.4, 8, center: [-37.7, -66.4])
+    arm4 = rect(16, 8, center: [11, 64.8])
+    arm5 = rect(1.4, 8, center: [-37.7, 64.8])
+    arm6 = rect(12.8, 8, center: [-103.4, -118])
+    arm7 = rect(12.8, 8, center: [-103.4, -39.55])
+    arm8 = rect(16.9, 8, center: [-149.1, -80])
+    arm9 = rect(16.9, 8, center: [-149.1, 0.2])
+    arm10 = rect(28.9, 8, center: [143.1, -19.2])
+    arm11 = rect(28.9, 8, center: [143.1, 72])
+    arm12 = rect(27, 8, center: [73.5, -10.1])
+    arm13 = rect(27, 8, center: [73.5, 48.1])
+    arm14 = rect(21.3, 8, center: [29.65, 90.4])
+    arm15 = rect(16.5, 8, center: [95.25, 90.4])
+    arm16 = rect(16.4, 8, center: [-28.8, -106.3])
+    arm17 = rect(13.4, 8, center: [12.3, -106.3])
+    arm18 = rect(1.8, 8, center: [18.1, 80.1])
+    arm19 = rect(1.8, 8, center: [18.1, 111.3])
+    arm20 = rect(9, 8, center: [-101.5, 4.5])
+    arm21 = rect(2.2, 8, center: [-55.9, 4.5])
+    arm22 = rect(2.65, 8, center: [-38.33, 103.8])
+    arm23 = rect(15.85, 8, center: [-29.07, 103.8])
+    arm24 = rect(6.7, 8, center: [22.35, -28.7])
+    arm25 = rect(6.7, 8, center: [22.35, -15.5])
+    arm26 = rect(9, 8, center: [91.5, 26.9])
+    arm27 = rect(9, 8, center: [91.5, 54.1])
+    arm28 = rect(3, 8, center: [-55.5, 26])
+    boss0 = circle(d: 9, center: [19.4, -115.5])
+    boss1 = circle(d: 9, center: [19.4, -45.1])
+    boss2 = circle(d: 9, center: [136.6, -115.5])
+    boss3 = circle(d: 9, center: [136.6, -45.1])
+    boss4 = circle(d: 9, center: [3, -66.4])
+    boss5 = circle(d: 9, center: [-38.4, -66.4])
+    boss6 = circle(d: 9, center: [3, 64.8])
+    boss7 = circle(d: 9, center: [-38.4, 64.8])
+    boss8 = circle(d: 9, center: [-57.4, -118])
+    boss9 = circle(d: 9, center: [-109.8, -118])
+    boss10 = circle(d: 9, center: [-57.4, -39.55])
+    boss11 = circle(d: 9, center: [-109.8, -39.55])
+    boss12 = circle(d: 9, center: [-140.6, -80])
+    boss13 = circle(d: 9, center: [-140.6, 0.2])
+    boss14 = circle(d: 9, center: [128.6, -19.2])
+    boss15 = circle(d: 9, center: [128.6, 72])
+    boss16 = circle(d: 9, center: [60, -10.1])
+    boss17 = circle(d: 9, center: [60, 48.1])
+    boss18 = circle(d: 9, center: [40.3, 90.4])
+    boss19 = circle(d: 9, center: [103.5, 90.4])
+    boss20 = circle(d: 9, center: [-20.6, -106.3])
+    boss21 = circle(d: 9, center: [5.6, -106.3])
+    boss22 = circle(d: 9, center: [17.2, 80.1])
+    boss23 = circle(d: 9, center: [17.2, 111.3])
+    boss24 = circle(d: 9, center: [-106, 4.5])
+    boss25 = circle(d: 9, center: [-54.8, 4.5])
+    boss26 = circle(d: 9, center: [-39.65, 103.8])
+    boss27 = circle(d: 9, center: [-21.15, 103.8])
+    boss28 = circle(d: 9, center: [25.7, -28.7])
+    boss29 = circle(d: 9, center: [25.7, -15.5])
+    boss30 = circle(d: 9, center: [96, 26.9])
+    boss31 = circle(d: 9, center: [96, 54.1])
+    boss32 = circle(d: 9, center: [-155, 26])
+    boss33 = circle(d: 9, center: [-155, 120])
+    boss34 = circle(d: 9, center: [-54, 26])
+    boss35 = circle(d: 9, center: [-54, 120])
+    notch_front0 = rect(10, 3.5, center: [-110, 126.25])
+    notch_front1 = rect(10, 3.5, center: [110, 126.25])
+    notch_back0 = rect(10, 3.5, center: [-110, -126.25])
+    notch_back1 = rect(10, 3.5, center: [110, -126.25])
+    notch_left0 = rect(3.5, 10, center: [-161.25, 0])
+    notch_left1 = rect(3.5, 10, center: [-161.25, 90])
+    notch_right0 = rect(3.5, 10, center: [161.25, -90])
+    notch_right1 = rect(3.5, 10, center: [161.25, 70])
+    set0 = bar0 + bar1 + bar2 + bar3 + bar4 + arm0 + arm1 + arm2 + arm3 + arm4
+    set1 = arm5 + arm6 + arm7 + arm8 + arm9 + arm10 + arm11 + arm12 + arm13 + arm14
+    set2 = arm15 + arm16 + arm17 + arm18 + arm19 + arm20 + arm21 + arm22 + arm23 + arm24
+    set3 = arm25 + arm26 + arm27 + arm28 + boss0 + boss1 + boss2 + boss3 + boss4 + boss5
+    set4 = boss6 + boss7 + boss8 + boss9 + boss10 + boss11 + boss12 + boss13 + boss14 + boss15
+    set5 = boss16 + boss17 + boss18 + boss19 + boss20 + boss21 + boss22 + boss23 + boss24 + boss25
+    set6 = boss26 + boss27 + boss28 + boss29 + boss30 + boss31 + boss32 + boss33 + boss34 + boss35
+    outline = ((outer - window) + set0 + set1 + set2 + set3 + set4 + set5 + set6) - notch_front0 - notch_front1 - notch_back0 - notch_back1 - notch_left0 - notch_left1 - notch_right0 - notch_right1
+  }
+  ribs = extrude(ribs_plan, 6)
+  sketch blocks_plan on xy(-9) {
+    b0 = rect(10, 8, center: [-80, 122.5])
+    b1 = rect(10, 8, center: [80, 122.5])
+    b2 = rect(10, 8, center: [-80, -122.5])
+    b3 = rect(10, 8, center: [80, -122.5])
+    b4 = rect(8, 10, center: [-157.5, 20])
+    b5 = rect(8, 10, center: [157.5, 100])
+  }
+  blocks = extrude(blocks_plan, 9)
+  sketch insert_front_plan on xz(-119.5) {
+    h0 = circle(d: 4, center: [-80, -4.5])
+    h1 = circle(d: 4, center: [80, -4.5])
+  }
+  insert_front = cut(insert_front_plan, depth: 7.5)
+  sketch insert_back_plan on xz(127) {
+    h0 = circle(d: 4, center: [-80, -4.5])
+    h1 = circle(d: 4, center: [80, -4.5])
+  }
+  insert_back = cut(insert_back_plan, depth: 7.5)
+  sketch insert_left_plan on yz(-154.5) {
+    h0 = circle(d: 4, center: [20, -4.5])
+  }
+  insert_left = cut(insert_left_plan, depth: 7.5)
+  sketch insert_right_plan on yz(162) {
+    h0 = circle(d: 4, center: [100, -4.5])
+  }
+  insert_right = cut(insert_right_plan, depth: 7.5)
+  frame top_face = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  // Holes for M3 heat-set inserts, one under every holder screw.
+  holder_inserts = hole(top_face, at: [[19.4, -115.5], [19.4, -45.1], [136.6, -115.5], [136.6, -45.1], [3, -66.4], [-38.4, -66.4], [3, 64.8], [-38.4, 64.8], [-57.4, -118], [-109.8, -118], [-57.4, -39.55], [-109.8, -39.55], [-140.6, -80], [-140.6, 0.2], [128.6, -19.2], [128.6, 72], [60, -10.1], [60, 48.1], [40.3, 90.4], [103.5, 90.4], [-20.6, -106.3], [5.6, -106.3], [17.2, 80.1], [17.2, 111.3], [-106, 4.5], [-54.8, 4.5], [-39.65, 103.8], [-21.15, 103.8], [25.7, -28.7], [25.7, -15.5], [96, 26.9], [96, 54.1], [-155, 26], [-155, 120], [-54, 26], [-54, 120]], d: 4, depth: 6.5)
+  frame origin_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  color grid.sides "#d98a2b"
+  color grid.start "#d98a2b"
+  color grid.end "#d98a2b"
+  color ribs.sides "#d98a2b"
+  color ribs.start "#d98a2b"
+  color ribs.end "#d98a2b"
+  color blocks.sides "#d98a2b"
+  color blocks.start "#d98a2b"
+  color blocks.end "#d98a2b"
+}

@@ -1,0 +1,217 @@
+partdown 2
+part "Backpack harness" {
+  material "Nylon webbing"
+  made by sew
+
+  // Not placed in the assembly (sits at the true origin, same frame deck used to use), so every point below is a real-world coordinate, fit directly to person.mesh. deck itself is now rotated 90 deg (see deck_place in main.asm) to present as a tall backpack shape; the tabs, webbing and struts below are re-routed to its new (rotated) bottom corners, at world (115,-140,-80) and (-115,-140,-80). Everything else (the shoulder/chest run, sternum, load lifters, lumbar pad, hip belt) stays fit to the body and is unchanged from the prior design.
+
+  // Shoulder/chest harness strap, one continuous route per side: pack top, over the shoulder, down the chest, round the side, to the pack's bottom corner. Padded section (60x8) from the pack top to about y -20; 25x3 webbing below that, through a small adjuster block, to the bottom-corner tab. Body stations probed directly (ray-cast against person.mesh); the path between stations is a spline fit. rough: a T-pose mesh makes some probe points ambiguous near the arm -- stations below y 150 are clear of the arm and trustworthy; the shoulder stations (y 196-231) are close to the arm socket and less certain, with one residual overlap of about 13 mm there that more probing did not clear.
+  sketch pad_r_plan on xz(-120) { outline = rect(60, 8, center: [80, -80]) }
+  pad_r = sweep(pad_r_plan, along: spline([[80, 120, -80], [89.03, 153.19, -87.34], [98.94, 182.04, -91.52], [104, 196, -103], [101.17, 212.36, -131.27], [100.59, 226.96, -171.71], [99.76, 217.78, -182.56], [95, 180, -222.58], [92, 140, -233.63], [90, 110, -239.95], [90, 80, -251.98], [92, 50, -258.60], [95, 20, -259.77], [97, 0, -263.15], [100.95, -20, -264]]))
+  sketch web_r_plan on xz(20) { outline = rect(25, 3, center: [100.95, -264]) }
+  web_r = sweep(web_r_plan, along: spline([[100.95, -20, -264], [108, -72, -205], [112, -138, -80]]))
+  sketch pad_l_plan on xz(-120) { outline = rect(60, 8, center: [-80, -80]) }
+  pad_l = sweep(pad_l_plan, along: spline([[-80, 120, -80], [-89.03, 153.19, -87.34], [-98.94, 182.04, -91.52], [-104, 196, -103], [-101.17, 212.36, -131.27], [-100.59, 226.96, -171.71], [-99.76, 217.78, -182.56], [-95, 180, -222.58], [-92, 140, -233.63], [-90, 110, -239.95], [-90, 80, -251.98], [-92, 50, -258.60], [-95, 20, -259.77], [-97, 0, -263.15], [-100.95, -20, -264]]))
+  sketch web_l_plan on xz(20) { outline = rect(25, 3, center: [-100.95, -264]) }
+  web_l = sweep(web_l_plan, along: spline([[-100.95, -20, -264], [-108, -72, -205], [-112, -138, -80]]))
+  // Vertical attachment tabs: a 50 x 30 mm strap pad on the front face of the back plate (z -80), at the pack's new (rotated) bottom corners, under each strap's lower end.
+  sketch tab_r_plan on xy(-83) { outline = rect(50, 30, center: [100, -130]) }
+  tab_r = extrude(tab_r_plan, 5)
+  sketch tab_l_plan on xy(-83) { outline = rect(50, 30, center: [-100, -130]) }
+  tab_l = extrude(tab_l_plan, 5)
+  color tab_r.top "#2e3b2e"
+  color tab_r.sides "#2e3b2e"
+  color tab_l.top "#2e3b2e"
+  color tab_l.sides "#2e3b2e"
+  color pad_r.sides "#2e3b2e"
+  color pad_r.start "#2e3b2e"
+  color pad_r.end "#2e3b2e"
+  color web_r.sides "#2e3b2e"
+  color web_r.start "#2e3b2e"
+  color web_r.end "#2e3b2e"
+  color pad_l.sides "#2e3b2e"
+  color pad_l.start "#2e3b2e"
+  color pad_l.end "#2e3b2e"
+  color web_l.sides "#2e3b2e"
+  color web_l.start "#2e3b2e"
+  color web_l.end "#2e3b2e"
+  // Sternum strap: 20 mm tall, 3 mm thick webbing across the chest at y 70, bowed to clear the chest (probed; the chest is about 27 mm further forward at the centerline than at the pads).
+  sketch stern_plan on yz(-90) { outline = rect(20, 3, center: [70, -246.90]) }
+  sternum = sweep(stern_plan, along: spline([[-90, 70, -246.90], [-40, 70, -264.77], [0, 70, -273.71], [40, 70, -264.77], [90, 70, -246.90]]))
+  color sternum.sides "#2e3b2e"
+  color sternum.start "#2e3b2e"
+  color sternum.end "#2e3b2e"
+  // Load lifters: 20 mm webbing from the pack top (y 128) to the shoulder-top point, at about 47 degrees from horizontal (within the 30-50 degree range).
+  sketch lift_r_plan on xz(-128) { outline = rect(20, 3, center: [80, -80]) }
+  load_lift_r = sweep(lift_r_plan, along: spline([[80, 128, -80], [102.12, 231.48, -173.23]]))
+  sketch lift_l_plan on xz(-128) { outline = rect(20, 3, center: [-80, -80]) }
+  load_lift_l = sweep(lift_l_plan, along: spline([[-80, 128, -80], [-102.12, 231.48, -173.23]]))
+  color load_lift_r.sides "#2e3b2e"
+  color load_lift_r.start "#2e3b2e"
+  color load_lift_r.end "#2e3b2e"
+  color load_lift_l.sides "#2e3b2e"
+  color load_lift_l.start "#2e3b2e"
+  color load_lift_l.end "#2e3b2e"
+  // To pack it away: the lumbar pad comes off the back panel and the two hip wings come off the lumbar pad, about 110 mm either side of the spine, measured along the pad (hook-and-loop, as on a hiking pack) and lie along the middle of the cover tray, thick ends together, on top of the folded straps and the lumbar pad. Against one side they land on the webbing and it doesn't fit: see custom_parts/pack.py. The back panel and strap tabs are sized to sit inside the tray's walls and corner posts.
+  // Carry loop at the top edge, for lifting the deck and putting it on. 25 mm webbing, sewn into the same seam as the two shoulder straps, never to the foam panel.
+  sketch haul_plan on xz(-133) { outline = rect(25, 3, center: [-50, -82]) }
+  haul_loop = sweep(haul_plan, along: spline([[-50, 133, -82], [-30, 172, -84], [0, 184, -85], [30, 172, -84], [50, 133, -82]]))
+  color haul_loop.sides "#2e3b2e"
+  color haul_loop.start "#2e3b2e"
+  color haul_loop.end "#2e3b2e"
+  // Thin back panel over the upper back. The lumbar support below it is part of the hip belt shape.
+  sketch back_panel_general_plan on xy(-85) { outline = rect(250, 276, center: [0, -7]) }
+  back_panel_general = extrude(back_panel_general_plan, 5)
+  color back_panel_general.sides "#444444"
+  color back_panel_general.start "#444444"
+  // Hip belt and lumbar support, in three sewn pieces so the harness packs into its tray: a lumbar pad, and two hip wings that come off it with hook-and-loop. One side is lofted through outlines that follow the body (measured from the reference mesh, 2 mm clear) and mirrored. The pad's middle sits on the hollow of the back. The belt is about 25 mm thick and 90 mm tall at the hips, tapers to 10 x 45 at the front, and rises behind to a rounded pad about 185 mm tall, with a channel down the spine. Made by custom_parts/belt.py.
+  frame pad_sec_0_at = place(origin: [0, 0, -175], z: [0.7880, 0, 0.6157], x: [0.6157, 0, -0.7880])
+  sketch pad_sec_0 on pad_sec_0_at { outline = polygon([[112.6, -207.5], [113.5, -196.2], [113.8, -185.0], [113.5, -173.8], [112.6, -162.5], [117.6, -162.5], [123.0, -171.5], [123.0, -198.5], [117.6, -207.5]]) }
+  frame pad_sec_1_at = place(origin: [0, 0, -175], z: [0.6820, 0, 0.7314], x: [0.7314, 0, -0.6820])
+  sketch pad_sec_1 on pad_sec_1_at { outline = polygon([[114.3, -212.0], [115.2, -198.5], [115.5, -185.0], [115.2, -171.5], [114.3, -158.0], [121.3, -158.0], [128.7, -168.8], [128.7, -201.2], [121.3, -212.0]]) }
+  frame pad_sec_2_at = place(origin: [0, 0, -175], z: [0.5000, 0, 0.8660], x: [0.8660, 0, -0.5000])
+  sketch pad_sec_2 on pad_sec_2_at { outline = polygon([[111.6, -221.0], [109.6, -203.0], [107.5, -185.0], [105.7, -167.0], [104.0, -149.0], [114.0, -149.0], [124.9, -163.4], [130.6, -206.6], [121.6, -221.0]]) }
+  frame pad_sec_3_at = place(origin: [0, 0, -175], z: [0.2588, 0, 0.9659], x: [0.9659, 0, -0.2588])
+  sketch pad_sec_3 on pad_sec_3_at { outline = polygon([[112.4, -227.0], [108.5, -206.6], [104.7, -186.1], [102.4, -165.7], [101.2, -145.2], [113.1, -145.2], [125.6, -161.6], [134.2, -210.7], [124.3, -227.0]]) }
+  frame pad_sec_4_at = place(origin: [0, 0, -175], z: [-0.0000, 0, 1.0000], x: [1.0000, 0, 0.0000])
+  sketch pad_sec_4 on pad_sec_4_at { outline = polygon([[104.7, -229.8], [101.1, -208.6], [97.1, -187.4], [94.5, -166.2], [93.8, -145.0], [106.4, -145.0], [119.4, -162.0], [128.2, -212.8], [117.4, -229.8]]) }
+  frame pad_sec_5_at = place(origin: [0, 0, -175], z: [-0.2470, 0, 0.9690], x: [0.9690, 0, 0.2470])
+  sketch pad_sec_5 on pad_sec_5_at { outline = polygon([[93.1, -230.9], [89.0, -205.6], [85.3, -180.3], [83.7, -155.0], [83.8, -129.7], [96.6, -129.7], [109.4, -150.0], [116.7, -210.7], [105.9, -230.9]]) }
+  frame pad_sec_6_at = place(origin: [0, 0, -175], z: [-0.2588, 0, 0.9659], x: [0.9659, 0, 0.2588])
+  sketch pad_sec_6 on pad_sec_6_at { outline = polygon([[92.5, -231.0], [88.4, -205.5], [84.7, -180.0], [83.2, -154.5], [83.3, -129.0], [96.1, -129.0], [108.9, -149.4], [116.1, -210.6], [105.3, -231.0]]) }
+  frame pad_sec_7_at = place(origin: [0, 0, -175], z: [-0.5000, 0, 0.8660], x: [0.8660, 0, 0.5000])
+  sketch pad_sec_7 on pad_sec_7_at { outline = polygon([[79.8, -231.0], [76.4, -197.0], [74.6, -163.0], [75.7, -129.0], [79.5, -95.0], [92.5, -95.0], [103.6, -119.0], [104.1, -207.0], [92.8, -231.0]]) }
+  frame pad_sec_8_at = place(origin: [0, 0, -175], z: [-0.7071, 0, 0.7071], x: [0.7071, 0, 0.7071])
+  sketch pad_sec_8 on pad_sec_8_at { outline = polygon([[70.2, -231.0], [66.6, -187.5], [66.0, -144.0], [69.6, -100.5], [76.1, -57.0], [89.3, -57.0], [99.3, -81.0], [94.9, -207.0], [83.5, -231.0]]) }
+  frame pad_sec_9_at = place(origin: [0, 0, -175], z: [-0.8660, 0, 0.5000], x: [0.5000, 0, 0.8660])
+  sketch pad_sec_9 on pad_sec_9_at { outline = polygon([[64.3, -229.3], [61.8, -182.2], [62.1, -135.2], [66.2, -88.1], [72.4, -41.0], [85.8, -41.0], [96.2, -65.0], [90.0, -205.3], [77.8, -229.3]]) }
+  frame pad_sec_10_at = place(origin: [0, 0, -175], z: [-0.9511, 0, 0.3090], x: [0.3090, 0, 0.9511])
+  sketch pad_sec_10 on pad_sec_10_at { outline = polygon([[67.1, -228.0], [66.0, -180.5], [66.1, -133.0], [66.0, -85.5], [70.4, -38.0], [84.1, -38.0], [94.9, -62.0], [93.9, -204.0], [80.8, -228.0]]) }
+  frame pad_sec_11_at = place(origin: [0, 0, -175], z: [-0.9903, 0, 0.1392], x: [0.1392, 0, 0.9903])
+  sketch pad_sec_11 on pad_sec_11_at { outline = polygon([[66.2, -224.0], [64.7, -177.5], [66.1, -131.0], [69.4, -84.5], [74.2, -38.0], [85.2, -38.0], [91.2, -62.0], [93.1, -200.0], [80.0, -224.0]]) }
+  frame pad_sec_12_at = place(origin: [0, 0, -175], z: [-0.9976, 0, -0.0698], x: [-0.0698, 0, 0.9976])
+  sketch pad_sec_12 on pad_sec_12_at { outline = polygon([[65.3, -223.0], [64.1, -176.8], [65.0, -130.5], [68.9, -84.2], [73.7, -38.0], [84.5, -38.0], [90.5, -62.0], [92.7, -199.0], [79.3, -223.0]]) }
+  hip_wing_r = loft([pad_sec_0, pad_sec_1, pad_sec_2, pad_sec_3, pad_sec_4, pad_sec_5])
+  hip_wing_l = mirror(hip_wing_r, across: yz)
+  lumbar_pad_r = loft([pad_sec_6, pad_sec_7, pad_sec_8, pad_sec_9, pad_sec_10, pad_sec_11, pad_sec_12])
+  lumbar_pad_l = mirror(lumbar_pad_r, across: yz)
+  color hip_wing_r.sides "#5a5a5a"
+  color hip_wing_r.start "#5a5a5a"
+  color hip_wing_r.end "#5a5a5a"
+  color lumbar_pad_r.sides "#444444"
+  color lumbar_pad_r.start "#444444"
+  color lumbar_pad_r.end "#444444"
+  // Front webbing of the hip belt, 38 mm, following the belt's own curve and ending inside both pad tips.
+  sketch hip_web_plan on xz(185) {
+    outer = ellipse(275, 225, center: [0, -175])
+    inner = ellipse(269, 219, center: [0, -175])
+    front = rect(180, 60, center: [0, -270])
+    outline = (outer - inner) & front
+  }
+  hip_web = extrude(hip_web_plan, 38, both: true)
+  color hip_web.sides "#2e3b2e"
+  color hip_web.start "#2e3b2e"
+  color hip_web.end "#2e3b2e"
+  // Hardware, drawn here rather than imported. Side-release buckles: slotted male end, two prongs showing in the female end's side windows. Looks only: the halves are one solid with the webbing and do not release.
+  sketch chest_buckle_female_plan on xy(-277.5) {
+    body = rect(26, 30, center: [9, 70], corner: 4)
+    web_slot = rect(4, 21, center: [16, 70])
+    window_a = rect(10.4, 7, center: [6.92, 83.5])
+    window_b = rect(10.4, 7, center: [6.92, 56.5])
+    outline = body - web_slot - window_a - window_b
+  }
+  chest_buckle_female = extrude(chest_buckle_female_plan, 10)
+  sketch chest_buckle_male_plan on xy(-277.5) {
+    body = rect(14, 30, center: [-15, 70], corner: 4)
+    web_slot = rect(4, 21, center: [-16, 70])
+    outline = body - web_slot
+  }
+  chest_buckle_male = extrude(chest_buckle_male_plan, 10)
+  sketch chest_buckle_prongs_plan on xy(-276) {
+    prong_a = slot(from: [-10, 81], to: [9, 83], width: 5)
+    prong_b = slot(from: [-10, 59], to: [9, 57], width: 5)
+  }
+  chest_buckle_prongs = extrude(chest_buckle_prongs_plan, 7)
+  color chest_buckle_female.sides "#c8c8c8"
+  color chest_buckle_female.start "#c8c8c8"
+  color chest_buckle_female.end "#c8c8c8"
+  color chest_buckle_male.sides "#c8c8c8"
+  color chest_buckle_male.start "#c8c8c8"
+  color chest_buckle_male.end "#c8c8c8"
+  color chest_buckle_prongs.sides "#c8c8c8"
+  color chest_buckle_prongs.start "#c8c8c8"
+  color chest_buckle_prongs.end "#c8c8c8"
+  sketch hip_buckle_female_plan on xy(-291) {
+    body = rect(36, 50, center: [11.5, -185], corner: 4)
+    web_slot = rect(4, 39, center: [23.5, -185])
+    window_a = rect(14.4, 7, center: [8.62, -161.5])
+    window_b = rect(14.4, 7, center: [8.62, -208.5])
+    outline = body - web_slot - window_a - window_b
+  }
+  hip_buckle_female = extrude(hip_buckle_female_plan, 12)
+  sketch hip_buckle_male_plan on xy(-291) {
+    body = rect(18, 50, center: [-20.5, -185], corner: 4)
+    web_slot = rect(4, 39, center: [-23.5, -185])
+    outline = body - web_slot
+  }
+  hip_buckle_male = extrude(hip_buckle_male_plan, 12)
+  sketch hip_buckle_prongs_plan on xy(-289.2) {
+    prong_a = slot(from: [-13.5, -164], to: [11.5, -162], width: 5)
+    prong_b = slot(from: [-13.5, -206], to: [11.5, -208], width: 5)
+  }
+  hip_buckle_prongs = extrude(hip_buckle_prongs_plan, 8.4)
+  color hip_buckle_female.sides "#c8c8c8"
+  color hip_buckle_female.start "#c8c8c8"
+  color hip_buckle_female.end "#c8c8c8"
+  color hip_buckle_male.sides "#c8c8c8"
+  color hip_buckle_male.start "#c8c8c8"
+  color hip_buckle_male.end "#c8c8c8"
+  color hip_buckle_prongs.sides "#c8c8c8"
+  color hip_buckle_prongs.start "#c8c8c8"
+  color hip_buckle_prongs.end "#c8c8c8"
+  // Ladder-lock adjusters: a frame with two slots and a center bar, lying flat along the webbing.
+  frame adj_r_at = place(origin: [105.54, -58.44, -225.55], z: [-0.0000, -0.8917, -0.4527], x: [0.9946, 0.0470, -0.0926])
+  sketch adj_r_plan on adj_r_at {
+    body = rect(34, 26, corner: 3)
+    slot_a = rect(26, 6, center: [0, 5.5])
+    slot_b = rect(26, 6, center: [0, -5.5])
+    outline = body - slot_a - slot_b
+  }
+  adj_r = extrude(adj_r_plan, 7)
+  color adj_r.sides "#c8c8c8"
+  color adj_r.start "#c8c8c8"
+  color adj_r.end "#c8c8c8"
+  frame hip_adj_r_at = place(origin: [53.81, -185, -273.23], z: [0.3395, 0.0000, -0.9406], x: [0.0000, 1.0000, 0.0000])
+  sketch hip_adj_r_plan on hip_adj_r_at {
+    body = rect(47, 26, corner: 3)
+    slot_a = rect(39, 6, center: [0, 5.5])
+    slot_b = rect(39, 6, center: [0, -5.5])
+    outline = body - slot_a - slot_b
+  }
+  hip_adj_r = extrude(hip_adj_r_plan, 7)
+  color hip_adj_r.sides "#c8c8c8"
+  color hip_adj_r.start "#c8c8c8"
+  color hip_adj_r.end "#c8c8c8"
+  frame adj_l_at = place(origin: [-105.54, -58.44, -225.55], z: [-0.0000, -0.8917, -0.4527], x: [0.9946, -0.0470, 0.0926])
+  sketch adj_l_plan on adj_l_at {
+    body = rect(34, 26, corner: 3)
+    slot_a = rect(26, 6, center: [0, 5.5])
+    slot_b = rect(26, 6, center: [0, -5.5])
+    outline = body - slot_a - slot_b
+  }
+  adj_l = extrude(adj_l_plan, 7)
+  color adj_l.sides "#c8c8c8"
+  color adj_l.start "#c8c8c8"
+  color adj_l.end "#c8c8c8"
+  frame hip_adj_l_at = place(origin: [-53.81, -185, -273.23], z: [-0.3395, 0.0000, -0.9406], x: [0.0000, 1.0000, 0.0000])
+  sketch hip_adj_l_plan on hip_adj_l_at {
+    body = rect(47, 26, corner: 3)
+    slot_a = rect(39, 6, center: [0, 5.5])
+    slot_b = rect(39, 6, center: [0, -5.5])
+    outline = body - slot_a - slot_b
+  }
+  hip_adj_l = extrude(hip_adj_l_plan, 7)
+  color hip_adj_l.sides "#c8c8c8"
+  color hip_adj_l.start "#c8c8c8"
+  color hip_adj_l.end "#c8c8c8"
+}

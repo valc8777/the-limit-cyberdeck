@@ -1,0 +1,22 @@
+partdown 2
+part "Holder: ant500" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 200 x 12 x 12 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(206.4, 18.4, corner: 2) }
+  body = extrude(base_plan, 9)
+  sketch pocket_plan on xy(9) {
+    inside = rect(200.4, 12.4)
+    cable_ends = rect(210.4, 7.44)
+    outline = inside + cable_ends
+  }
+  pocket = cut(pocket_plan, depth: 6)
+  // Groove for a 20 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(21, 22.4) }
+  groove = cut(groove_plan, depth: 1.5)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-96.6, 0], [96.6, 0]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

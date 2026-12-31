@@ -1,0 +1,91 @@
+partdown 2
+part "Antenna cables" {
+  made by "bought"
+  // Routes made by custom_parts/wiring.py; change them there. rough: plug sizes are typical ones, and lengths of plugs vary
+  // A1 Alfa antenna 1: RG316, RP-SMA to RP-SMA panel socket
+  a1 = tube(along: [[-45.60, -92.80, 24.50], [-45.60, -92.80, 43.50], [-45.60, -33.00, 43.50], [-135.00, -33.00, 43.50], [-135.00, -16.00, 48.00], [-150.50, -16.00, 48.00]], d: 2.6, bend: 7.7)
+  color a1.walls "#e0a100"
+  color a1.start "#e0a100"
+  color a1.end "#e0a100"
+  sketch a1_a_plan on xy(13) { outline = rect(14, 9, center: [-45.6, -92.8]) }
+  a1_a = extrude(a1_a_plan, 11)
+  color a1_a.sides "#30343a"
+  color a1_a.start "#30343a"
+  color a1_a.end "#30343a"
+  sketch a1_b_plan on xy(43.5) { outline = rect(11, 9, center: [-156.5, -16]) }
+  a1_b = extrude(a1_b_plan, 9)
+  color a1_b.sides "#30343a"
+  color a1_b.start "#30343a"
+  color a1_b.end "#30343a"
+  // A2 Alfa antenna 2: RG316, RP-SMA to RP-SMA panel socket
+  a2 = tube(along: [[-121.60, -92.80, 24.50], [-121.60, -92.80, 52.50], [-150.00, -92.80, 52.50], [-150.00, -92.80, 25.50], [-123.00, -92.80, 25.50], [-123.00, -92.80, -1.50], [-123.00, 12.00, -1.50], [-123.00, 12.00, 32.00], [-123.00, -16.00, 32.00], [-150.50, -16.00, 32.00]], d: 2.6, bend: 12.9)
+  color a2.walls "#e0a100"
+  color a2.start "#e0a100"
+  color a2.end "#e0a100"
+  sketch a2_a_plan on xy(13) { outline = rect(14, 9, center: [-121.6, -92.8]) }
+  a2_a = extrude(a2_a_plan, 11)
+  color a2_a.sides "#30343a"
+  color a2_a.start "#30343a"
+  color a2_a.end "#30343a"
+  sketch a2_b_plan on xy(27.5) { outline = rect(11, 9, center: [-156.5, -16]) }
+  a2_b = extrude(a2_b_plan, 9)
+  color a2_b.sides "#30343a"
+  color a2_b.start "#30343a"
+  color a2_b.end "#30343a"
+  // A3 HackRF antenna: RG316, SMA to SMA panel socket, right-angle at both ends
+  a3 = tube(along: [[147.00, -80.30, 21.50], [147.00, -80.30, 45.00], [152.00, -66.50, 45.00]], d: 2.6, bend: 13)
+  color a3.walls "#e0a100"
+  color a3.start "#e0a100"
+  color a3.end "#e0a100"
+  sketch a3_a_plan on xy(10) { outline = rect(14, 9, center: [147, -80.3]) }
+  a3_a = extrude(a3_a_plan, 11)
+  color a3_a.sides "#30343a"
+  color a3_a.start "#30343a"
+  color a3_a.end "#30343a"
+  sketch a3_b_plan on xy(40.5) { outline = rect(15, 10.5, center: [154.5, -60.75]) }
+  a3_b = extrude(a3_b_plan, 9)
+  color a3_b.sides "#30343a"
+  color a3_b.start "#30343a"
+  color a3_b.end "#30343a"
+  // A4 RTL-SDR antenna: RG316, SMA to SMA panel socket
+  a4 = tube(along: [[128.60, -29.60, 19.00], [128.60, -29.60, 45.00], [102.00, -29.60, 45.00], [102.00, 52.00, 45.00], [147.50, 52.00, 45.00]], d: 2.6, bend: 12.9)
+  color a4.walls "#e0a100"
+  color a4.start "#e0a100"
+  color a4.end "#e0a100"
+  sketch a4_a_plan on xy(7.5) { outline = rect(9, 14, center: [128.6, -29.6]) }
+  a4_a = extrude(a4_a_plan, 11)
+  color a4_a.sides "#30343a"
+  color a4_a.start "#30343a"
+  color a4_a.end "#30343a"
+  sketch a4_b_plan on xy(40.5) { outline = rect(14, 9, center: [155, 52]) }
+  a4_b = extrude(a4_b_plan, 9)
+  color a4_b.sides "#30343a"
+  color a4_b.start "#30343a"
+  color a4_b.end "#30343a"
+  // A5 ADS-B strip lead, parked by the RTL-SDR's wall socket: RG316, SMA to SMA
+  a5 = tube(along: [[41.50, 103.00, 79.30], [123.00, 103.00, 79.30], [123.00, 62.00, 56.00], [138.50, 62.00, 56.00]], d: 2.6, bend: 12.9)
+  color a5.walls "#e0a100"
+  color a5.start "#e0a100"
+  color a5.end "#e0a100"
+  sketch a5_a_plan on xy(75.3) { outline = rect(14, 9, center: [34, 103]) }
+  a5_a = extrude(a5_a_plan, 8)
+  color a5_a.sides "#30343a"
+  color a5_a.start "#30343a"
+  color a5_a.end "#30343a"
+  // A6 LoRa sticker antenna: The antenna's own thin lead, U.FL
+  a6 = tube(along: [[-106.40, -75.00, -48.00], [-106.40, -75.00, -52.00], [-75.00, -75.00, -52.00], [-75.00, -124.90, -52.00]], d: 1.2, bend: 3.4)
+  color a6.walls "#e0a100"
+  color a6.start "#e0a100"
+  color a6.end "#e0a100"
+  sketch a6_a_plan on xy(-47.5) { outline = rect(3, 3, center: [-106.4, -75]) }
+  a6_a = extrude(a6_a_plan, 3)
+  color a6_a.sides "#30343a"
+  color a6_a.start "#30343a"
+  color a6_a.end "#30343a"
+  sketch a6_b_plan on xy(-53.5) { outline = rect(3, 1, center: [-75, -125.9]) }
+  a6_b = extrude(a6_b_plan, 3)
+  color a6_b.sides "#30343a"
+  color a6_b.start "#30343a"
+  color a6_b.end "#30343a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

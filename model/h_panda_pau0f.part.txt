@@ -1,0 +1,22 @@
+partdown 2
+part "Holder: panda_pau0f" {
+  material "PETG"
+  made by print
+  color "#4a4f57"
+
+  // rough: made to fit a 70 x 25 x 21 mm device with 0.2 mm clearance a side. Measure the real one first.
+  sketch base_plan on xy { outline = rect(76.4, 31.4, corner: 2) }
+  body = extrude(base_plan, 13.5)
+  sketch pocket_plan on xy(13.5) {
+    inside = rect(70.4, 25.4)
+    cable_ends = rect(80.4, 19.5)
+    outline = inside + cable_ends
+  }
+  pocket = cut(pocket_plan, depth: 10.5)
+  // Groove for a 20 mm strap. It bridges when printed floor down.
+  sketch groove_plan on xy(1.5) { outline = rect(21, 35.4) }
+  groove = cut(groove_plan, depth: 1.5)
+  frame floor_top = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(floor_top, at: [[-31.6, 0], [31.6, 0]], d: 3.4, countersink_d: 6.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

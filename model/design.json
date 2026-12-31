@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T12:00:00Z"
+ },
+ "title": "Backpack cyberdeck layout",
+ "units": "metric",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Check fit",
+   "about": "Does the deck sit in a laptop pack?"
+  }
+ ],
+ "up": "y"
+}

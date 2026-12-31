@@ -1,0 +1,207 @@
+partdown 2
+part "Keyboard-tier frame" {
+  material "PETG"
+  made by print
+
+  // Open grid for the parts beside the keyboard; lifts out of the top with the lid open. Rests on the tops of the shell's rails, held by six M3 screws through the side walls. The keyboard sits in front of it: one edge on this frame's lip, the other on the shell's ledges. The ADS-B board hangs under it. rough: loads not calculated.
+  sketch grid_plan on xy(72) {
+    outer = rect(323, 139, center: [0, 47])
+    window = rect(307, 123, center: [0, 47])
+    bar0 = rect(321, 6, center: [0, 6])
+    bar1 = rect(321, 6, center: [0, 34])
+    bar2 = rect(321, 6, center: [0, 62])
+    bar3 = rect(14, 14.5, center: [-60, 119.2])
+    bar4 = rect(14, 14.5, center: [60, 119.2])
+    arm0 = rect(8, 8.7, center: [48.4, 1.65])
+    arm1 = rect(8, 8.7, center: [127.6, 1.65])
+    arm2 = rect(8, 9.6, center: [17.2, -13.7])
+    arm3 = rect(8, 9.6, center: [-27.2, -13.7])
+    arm4 = rect(8, 8.9, center: [17.2, 66.45])
+    arm5 = rect(8, 8.9, center: [-27.2, 66.45])
+    arm6 = rect(8, 6, center: [-84.6, 37])
+    arm7 = rect(8, 6, center: [-45.4, 37])
+    arm8 = rect(8, 5.6, center: [-130, 31.2])
+    arm9 = rect(8, 10.4, center: [-130, 56.8])
+    arm10 = rect(8, 9.5, center: [-152.2, 107.8])
+    arm11 = rect(8, 18.3, center: [36.2, 103.3])
+    arm12 = rect(8, 4.8, center: [38.9, 59.6])
+    arm13 = rect(8, 4.8, center: [38.9, 8.4])
+    arm14 = rect(8, 4.8, center: [117.1, 59.6])
+    arm15 = rect(8, 4.8, center: [117.1, 8.4])
+    arm16 = rect(8, 20, center: [-80, 72])
+    arm17 = rect(8, 20, center: [-44, 72])
+    boss0 = circle(d: 9, center: [48.4, -2.7])
+    boss1 = circle(d: 9, center: [48.4, 62.7])
+    boss2 = circle(d: 9, center: [127.6, -2.7])
+    boss3 = circle(d: 9, center: [127.6, 62.7])
+    boss4 = circle(d: 9, center: [17.2, -8.9])
+    boss5 = circle(d: 9, center: [-27.2, -8.9])
+    boss6 = circle(d: 9, center: [17.2, 70.9])
+    boss7 = circle(d: 9, center: [-27.2, 70.9])
+    boss8 = circle(d: 9, center: [-84.6, 40])
+    boss9 = circle(d: 9, center: [-45.4, 40])
+    boss10 = circle(d: 9, center: [-130, 28.4])
+    boss11 = circle(d: 9, center: [-130, 51.6])
+    boss12 = circle(d: 9, center: [-152.2, 103])
+    boss13 = circle(d: 9, center: [36.2, 94.2])
+    boss14 = circle(d: 9, center: [36.2, 111.8])
+    boss15 = circle(d: 9, center: [-77.6, 34])
+    boss16 = circle(d: 9, center: [-52.4, 34])
+    boss17 = circle(d: 9, center: [38.9, 57.2])
+    boss18 = circle(d: 9, center: [38.9, 10.8])
+    boss19 = circle(d: 9, center: [117.1, 57.2])
+    boss20 = circle(d: 9, center: [117.1, 10.8])
+    boss21 = circle(d: 9, center: [-22.4, 6.5])
+    boss22 = circle(d: 9, center: [2.4, 6.5])
+    boss23 = circle(d: 9, center: [-156.5, -14])
+    boss24 = circle(d: 9, center: [-156.5, 72])
+    boss25 = circle(d: 9, center: [-80, -17.5])
+    boss26 = circle(d: 9, center: [-80, 82])
+    boss27 = circle(d: 9, center: [-50, -17.5])
+    boss28 = circle(d: 9, center: [70, -17.5])
+    boss29 = circle(d: 9, center: [-44, 82])
+    boss30 = circle(d: 9, center: [72, 111.5])
+    boss31 = circle(d: 9, center: [150, 111.5])
+    boss32 = circle(d: 9, center: [156.5, -14])
+    set0 = bar0 + bar1 + bar2 + bar3 + bar4 + arm0 + arm1 + arm2 + arm3 + arm4
+    set1 = arm5 + arm6 + arm7 + arm8 + arm9 + arm10 + arm11 + arm12 + arm13 + arm14
+    set2 = arm15 + arm16 + arm17 + boss0 + boss1 + boss2 + boss3 + boss4 + boss5 + boss6
+    set3 = boss7 + boss8 + boss9 + boss10 + boss11 + boss12 + boss13 + boss14 + boss15 + boss16
+    set4 = boss17 + boss18 + boss19 + boss20 + boss21 + boss22 + boss23 + boss24 + boss25 + boss26
+    set5 = boss27 + boss28 + boss29 + boss30 + boss31 + boss32
+    outline = ((outer - window) + set0 + set1 + set2 + set3 + set4 + set5)
+  }
+  grid = extrude(grid_plan, 3)
+  sketch ribs_plan on xy(66) {
+    outer = rect(323, 139, center: [0, 47])
+    window = rect(307, 123, center: [0, 47])
+    bar0 = rect(321, 6, center: [0, 6])
+    bar1 = rect(321, 6, center: [0, 34])
+    bar2 = rect(321, 6, center: [0, 62])
+    bar3 = rect(14, 14.5, center: [-60, 119.2])
+    bar4 = rect(14, 14.5, center: [60, 119.2])
+    arm0 = rect(8, 8.7, center: [48.4, 1.65])
+    arm1 = rect(8, 8.7, center: [127.6, 1.65])
+    arm2 = rect(8, 9.6, center: [17.2, -13.7])
+    arm3 = rect(8, 9.6, center: [-27.2, -13.7])
+    arm4 = rect(8, 8.9, center: [17.2, 66.45])
+    arm5 = rect(8, 8.9, center: [-27.2, 66.45])
+    arm6 = rect(8, 6, center: [-84.6, 37])
+    arm7 = rect(8, 6, center: [-45.4, 37])
+    arm8 = rect(8, 5.6, center: [-130, 31.2])
+    arm9 = rect(8, 10.4, center: [-130, 56.8])
+    arm10 = rect(8, 9.5, center: [-152.2, 107.8])
+    arm11 = rect(8, 18.3, center: [36.2, 103.3])
+    arm12 = rect(8, 4.8, center: [38.9, 59.6])
+    arm13 = rect(8, 4.8, center: [38.9, 8.4])
+    arm14 = rect(8, 4.8, center: [117.1, 59.6])
+    arm15 = rect(8, 4.8, center: [117.1, 8.4])
+    arm16 = rect(8, 20, center: [-80, 72])
+    arm17 = rect(8, 20, center: [-44, 72])
+    boss0 = circle(d: 9, center: [48.4, -2.7])
+    boss1 = circle(d: 9, center: [48.4, 62.7])
+    boss2 = circle(d: 9, center: [127.6, -2.7])
+    boss3 = circle(d: 9, center: [127.6, 62.7])
+    boss4 = circle(d: 9, center: [17.2, -8.9])
+    boss5 = circle(d: 9, center: [-27.2, -8.9])
+    boss6 = circle(d: 9, center: [17.2, 70.9])
+    boss7 = circle(d: 9, center: [-27.2, 70.9])
+    boss8 = circle(d: 9, center: [-84.6, 40])
+    boss9 = circle(d: 9, center: [-45.4, 40])
+    boss10 = circle(d: 9, center: [-130, 28.4])
+    boss11 = circle(d: 9, center: [-130, 51.6])
+    boss12 = circle(d: 9, center: [-152.2, 103])
+    boss13 = circle(d: 9, center: [36.2, 94.2])
+    boss14 = circle(d: 9, center: [36.2, 111.8])
+    boss15 = circle(d: 9, center: [-77.6, 34])
+    boss16 = circle(d: 9, center: [-52.4, 34])
+    boss17 = circle(d: 9, center: [38.9, 57.2])
+    boss18 = circle(d: 9, center: [38.9, 10.8])
+    boss19 = circle(d: 9, center: [117.1, 57.2])
+    boss20 = circle(d: 9, center: [117.1, 10.8])
+    boss21 = circle(d: 9, center: [-22.4, 6.5])
+    boss22 = circle(d: 9, center: [2.4, 6.5])
+    boss23 = circle(d: 9, center: [-156.5, -14])
+    boss24 = circle(d: 9, center: [-156.5, 72])
+    boss25 = circle(d: 9, center: [-80, -17.5])
+    boss26 = circle(d: 9, center: [-80, 82])
+    boss27 = circle(d: 9, center: [-50, -17.5])
+    boss28 = circle(d: 9, center: [70, -17.5])
+    boss29 = circle(d: 9, center: [-44, 82])
+    boss30 = circle(d: 9, center: [72, 111.5])
+    boss31 = circle(d: 9, center: [150, 111.5])
+    boss32 = circle(d: 9, center: [156.5, -14])
+    notch_front0 = rect(10, 3.5, center: [-110, 126.25])
+    notch_front1 = rect(10, 3.5, center: [110, 126.25])
+    notch_back0 = rect(10, 3.5, center: [-110, -126.25])
+    notch_back1 = rect(10, 3.5, center: [110, -126.25])
+    notch_left0 = rect(3.5, 10, center: [-161.25, 0])
+    notch_left1 = rect(3.5, 10, center: [-161.25, 90])
+    notch_right0 = rect(3.5, 10, center: [161.25, -90])
+    notch_right1 = rect(3.5, 10, center: [161.25, 70])
+    set0 = bar0 + bar1 + bar2 + bar3 + bar4 + arm0 + arm1 + arm2 + arm3 + arm4
+    set1 = arm5 + arm6 + arm7 + arm8 + arm9 + arm10 + arm11 + arm12 + arm13 + arm14
+    set2 = arm15 + arm16 + arm17 + boss0 + boss1 + boss2 + boss3 + boss4 + boss5 + boss6
+    set3 = boss7 + boss8 + boss9 + boss10 + boss11 + boss12 + boss13 + boss14 + boss15 + boss16
+    set4 = boss17 + boss18 + boss19 + boss20 + boss21 + boss22 + boss23 + boss24 + boss25 + boss26
+    set5 = boss27 + boss28 + boss29 + boss30 + boss31 + boss32
+    outline = ((outer - window) + set0 + set1 + set2 + set3 + set4 + set5) - notch_front0 - notch_front1 - notch_back0 - notch_back1 - notch_left0 - notch_left1 - notch_right0 - notch_right1
+  }
+  ribs = extrude(ribs_plan, 6)
+  // Lip under the keyboard's near edge.
+  sketch lip_plan on xy(58) {
+    l = rect(272, 14, center: [0, -23])
+  }
+  lip = extrude(lip_plan, 3)
+  sketch lip_riser_plan on xy(58) { outline = rect(272, 6.5, center: [0, -19.25]) }
+  lip_riser = extrude(lip_riser_plan, 14)
+  sketch blocks_plan on xy(62) {
+    b0 = rect(10, 8, center: [-60, 122.5])
+    b1 = rect(10, 8, center: [60, 122.5])
+    b2 = rect(8, 10, center: [-157.5, 20])
+    b3 = rect(8, 10, center: [-157.5, 110])
+    b4 = rect(8, 10, center: [157.5, 32])
+    b5 = rect(8, 10, center: [157.5, 88])
+  }
+  blocks = extrude(blocks_plan, 10)
+  sketch insert_front_plan on xz(-119.5) {
+    h0 = circle(d: 4, center: [-60, 67])
+    h1 = circle(d: 4, center: [60, 67])
+  }
+  insert_front = cut(insert_front_plan, depth: 7.5)
+  sketch insert_left_plan on yz(-154.5) {
+    h0 = circle(d: 4, center: [20, 67])
+    h1 = circle(d: 4, center: [110, 67])
+  }
+  insert_left = cut(insert_left_plan, depth: 7.5)
+  sketch insert_right_plan on yz(162) {
+    h0 = circle(d: 4, center: [32, 67])
+    h1 = circle(d: 4, center: [88, 67])
+  }
+  insert_right = cut(insert_right_plan, depth: 7.5)
+  frame top_face = place(origin: [0, 0, 75], z: [0, 0, 1], x: [1, 0, 0])
+  // Holes for M3 heat-set inserts, one under every holder screw.
+  holder_inserts = hole(top_face, at: [[48.4, -2.7], [48.4, 62.7], [127.6, -2.7], [127.6, 62.7], [17.2, -8.9], [-27.2, -8.9], [17.2, 70.9], [-27.2, 70.9], [-84.6, 40], [-45.4, 40], [-130, 28.4], [-130, 51.6]], d: 4, depth: 6.5)
+  // Plain holes for the antenna clip's nylon screws and nuts.
+  clip_holes = hole(top_face, at: [[-152.2, 103], [36.2, 94.2], [36.2, 111.8]], d: 3.4)
+  frame under_face = place(origin: [0, 0, 66], z: [0, 0, -1], x: [1, 0, 0])
+  under_inserts = hole(under_face, at: [[-77.6, -34], [-52.4, -34], [38.9, -57.2], [38.9, -10.8], [117.1, -57.2], [117.1, -10.8], [-22.4, -6.5], [2.4, -6.5]], d: 4, depth: 6.5)
+  // Holes for M3 heat-set inserts under the cable cover's posts.
+  cover_inserts = hole(top_face, at: [[-156.5, -14], [-156.5, 72], [-80, -17.5], [-80, 82], [-50, -17.5], [70, -17.5], [-44, 82], [72, 111.5], [150, 111.5], [156.5, -14]], d: 4, depth: 6.5)
+  frame origin_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  color grid.sides "#d98a2b"
+  color grid.start "#d98a2b"
+  color grid.end "#d98a2b"
+  color ribs.sides "#d98a2b"
+  color ribs.start "#d98a2b"
+  color ribs.end "#d98a2b"
+  color lip_riser.sides "#d98a2b"
+  color lip_riser.start "#d98a2b"
+  color lip_riser.end "#d98a2b"
+  color lip.sides "#d98a2b"
+  color lip.start "#d98a2b"
+  color lip.end "#d98a2b"
+  color blocks.sides "#d98a2b"
+  color blocks.start "#d98a2b"
+  color blocks.end "#d98a2b"
+}
